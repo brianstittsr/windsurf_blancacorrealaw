@@ -55,11 +55,11 @@ export default function Home() {
             <div className="relative hidden lg:flex justify-end">
               <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl">
                 <Image
-                  src="/images/lawyer-consultation.jpg"
-                  alt="Professional immigration attorney"
+                  src="/images/blancacorrea.png"
+                  alt="Blanca Correa, Immigration Attorney"
                   width={450}
                   height={500}
-                  className="object-cover"
+                  className="object-cover object-top"
                   priority
                 />
               </div>
