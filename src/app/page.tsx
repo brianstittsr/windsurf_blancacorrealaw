@@ -32,7 +32,7 @@ export default function Home() {
         </div>
 
         <div className="container-custom relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-end">
             <div className="max-w-lg">
               <h1 className="text-4xl md:text-5xl font-serif font-medium text-neutral-800 leading-tight mb-6">
                 Trusted Immigration Guidance<br />
@@ -58,8 +58,8 @@ export default function Home() {
                   src="/images/blancacorrea.png"
                   alt="Blanca Correa, Immigration Attorney"
                   width={450}
-                  height={500}
-                  className="object-cover object-top"
+                  height={440}
+                  className="object-cover object-[50%_8%]"
                   priority
                 />
               </div>
