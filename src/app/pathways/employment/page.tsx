@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Briefcase, ArrowRight, CheckCircle, Clock, FileText, Building, AlertCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Employment-Based Immigration - Blanca Correa Law',
+  title: 'Employment-Based Immigration - The Correa-Pilgram Firm, PLLC',
   description: 'Navigate work visas and employment-based green cards. Expert guidance on H-1B, L-1, TN visas, and employment immigration in North Carolina.',
 };
 

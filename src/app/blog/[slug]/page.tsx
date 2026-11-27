@@ -80,7 +80,7 @@ Immediate relatives typically see faster processing, while preference categories
 
 ## How We Can Help
 
-Navigating family-based immigration requires careful attention to detail and thorough documentation. At The Correa Firm, we guide families through every step of this process, ensuring your petition is complete and accurate.
+Navigating family-based immigration requires careful attention to detail and thorough documentation. At The Correa-Pilgram Firm, PLLC, we guide families through every step of this process, ensuring your petition is complete and accurate.
 
 **Contact us today for a consultation to discuss your family's immigration options.**
     `,
@@ -170,7 +170,7 @@ The naturalization process typically takes 8-12 months from application to oath 
 
 ## How We Can Help
 
-The naturalization process can be complex, especially if you have travel history, past legal issues, or gaps in residence. The Correa Firm provides comprehensive naturalization assistance, including:
+The naturalization process can be complex, especially if you have travel history, past legal issues, or gaps in residence. The Correa-Pilgram Firm, PLLC provides comprehensive naturalization assistance, including:
 
 - Eligibility assessment
 - Application preparation
@@ -269,7 +269,7 @@ Many detained individuals are eligible for bond, which allows release while the 
 
 ## How We Can Help
 
-Immigration detention is frightening, but you don't have to face it alone. The Correa Firm provides:
+Immigration detention is frightening, but you don't have to face it alone. The Correa-Pilgram Firm, PLLC provides:
 
 - **Emergency consultations** for detained individuals
 - **Bond hearing representation**
@@ -348,7 +348,7 @@ USCIS will look for evidence that your marriage is genuine:
 
 ## Contact Us
 
-Marriage-based immigration cases require thorough preparation. Contact The Correa Firm for guidance through this important process.
+Marriage-based immigration cases require thorough preparation. Contact The Correa-Pilgram Firm, PLLC for guidance through this important process.
     `,
   },
   'work-permits-ead-explained': {
@@ -406,7 +406,7 @@ If you're renewing your EAD in certain categories, you may receive an automatic 
 
 ## Contact Us
 
-Need help with your work permit application? The Correa Firm can assist with EAD applications and renewals.
+Need help with your work permit application? The Correa-Pilgram Firm, PLLC can assist with EAD applications and renewals.
     `,
   },
   'asylum-process-united-states': {
@@ -470,7 +470,7 @@ You may apply for work authorization 180 days after filing your asylum applicati
 
 ## How We Can Help
 
-Asylum cases are complex and require thorough preparation. The Correa Firm provides compassionate representation for asylum seekers, helping you document your case and prepare for your interview or hearing.
+Asylum cases are complex and require thorough preparation. The Correa-Pilgram Firm, PLLC provides compassionate representation for asylum seekers, helping you document your case and prepare for your interview or hearing.
 
 **Contact us for a confidential consultation about your asylum case.**
     `,
@@ -487,7 +487,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: 'Article Not Found' };
   
   return {
-    title: `${post.title} - The Correa Firm`,
+    title: `${post.title} - The Correa-Pilgram Firm, PLLC`,
     description: post.excerpt,
   };
 }
@@ -582,7 +582,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 Need Legal Assistance?
               </h3>
               <p className="text-neutral-600 mb-6">
-                If you have questions about your immigration case, The Correa Firm is here to help. 
+                If you have questions about your immigration case, The Correa-Pilgram Firm, PLLC is here to help. 
                 Schedule a consultation to discuss your options.
               </p>
               <Link 

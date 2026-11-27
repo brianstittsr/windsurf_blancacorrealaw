@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Scale, Heart, Users, Award, BookOpen, Globe } from 'lucide-react';
 
 export const metadata = {
-  title: 'About Us - Blanca Correa Law',
+  title: 'About Us - The Correa-Pilgram Firm, PLLC',
   description: 'Learn about Blanca Correa and our commitment to providing compassionate, expert immigration legal services in North Carolina.',
 };
 
@@ -16,7 +16,7 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
               <h1 className="text-display font-serif font-bold text-neutral-900 mb-6">
-                About Blanca Correa Law
+                About The Correa-Pilgram Firm, PLLC
               </h1>
               <p className="text-body text-neutral-700">
                 We believe that every immigration journey deserves personalized attention, 
@@ -46,8 +46,8 @@ export default function AboutPage() {
             <div className="order-2 lg:order-1">
               <div className="relative">
                 <Image
-                  src="/images/lawyer-consultation.jpg"
-                  alt="Professional Immigration Attorney"
+                  src="/images/attorney-supporting-client.png"
+                  alt="Attorney supporting a client during consultation"
                   width={500}
                   height={625}
                   className="rounded-2xl shadow-xl object-cover"

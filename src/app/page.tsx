@@ -78,7 +78,7 @@ export default function Home() {
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary-100 to-primary-50 rounded-full opacity-50"></div>
                 <div className="relative rounded-2xl overflow-hidden shadow-lg">
                   <Image
-                    src="/images/attorney-professional.jpg"
+                    src="/images/attorney-law-office.png"
                     alt="Blanca Correa, Immigration Attorney"
                     width={350}
                     height={420}

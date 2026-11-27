@@ -3,8 +3,8 @@ import Image from 'next/image';
 import { ArrowRight, Calendar, Clock, User } from 'lucide-react';
 
 export const metadata = {
-  title: 'Immigration Law Blog - The Correa Firm',
-  description: 'Stay informed with the latest immigration news, guides, and legal updates from The Correa Firm.',
+  title: 'Immigration Law Blog - The Correa-Pilgram Firm, PLLC',
+  description: 'Stay informed with the latest immigration news, guides, and legal updates from The Correa-Pilgram Firm, PLLC.',
 };
 
 const blogPosts = [
@@ -88,7 +88,7 @@ export default function BlogPage() {
             </h1>
             <p className="text-lg text-neutral-600">
               Stay informed with the latest immigration news, legal guides, and updates 
-              from The Correa Firm. Knowledge is your first step toward success.
+              from The Correa-Pilgram Firm, PLLC. Knowledge is your first step toward success.
             </p>
           </div>
         </div>

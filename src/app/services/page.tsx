@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Heart, Briefcase, Flag, Shield, FileText, Users, ArrowRight, CheckCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Immigration Services - Blanca Correa Law',
+  title: 'Immigration Services - The Correa-Pilgram Firm, PLLC',
   description: 'Comprehensive immigration legal services including family-based immigration, employment visas, citizenship, asylum, and more in North Carolina.',
 };
 
@@ -255,7 +255,7 @@ export default function ServicesPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h1 font-bold text-neutral-900 mb-12 text-center">
-              Why Choose Blanca Correa Law
+              Why Choose The Correa-Pilgram Firm, PLLC
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8">

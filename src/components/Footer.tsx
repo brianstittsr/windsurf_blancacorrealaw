@@ -17,7 +17,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="font-serif font-semibold text-white text-lg leading-tight">
-                  The Correa Firm
+                  The Correa-Pilgram Firm, PLLC
                 </div>
               </div>
             </div>
@@ -126,7 +126,7 @@ export default function Footer() {
               <li className="flex gap-3">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  The Correa Firm<br />
+                  The Correa-Pilgram Firm, PLLC<br />
                   9132 Wooden Road<br />
                   Raleigh, NC 27617
                 </div>
@@ -161,7 +161,7 @@ export default function Footer() {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p>
-              © {currentYear} The Correa Firm. All rights reserved.
+              © {currentYear} The Correa-Pilgram Firm, PLLC. All rights reserved.
             </p>
             <div className="flex gap-6">
               <Link href="/privacy" className="hover:text-white transition-colors">

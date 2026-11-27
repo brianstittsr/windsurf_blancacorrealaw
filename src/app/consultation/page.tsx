@@ -92,8 +92,8 @@ export default function ConsultationPage() {
             </div>
             <div className="relative hidden lg:block">
               <Image
-                src="/images/gavel-law.jpg"
-                alt="Legal Gavel - Professional Legal Services"
+                src="/images/attorney-listening-couple.png"
+                alt="Attorney listening to an immigrant couple"
                 width={500}
                 height={350}
                 className="rounded-2xl shadow-xl object-cover"
@@ -506,7 +506,7 @@ export default function ConsultationPage() {
                   Consultation Request Received!
                 </h2>
                 <p className="text-neutral-700 mb-8 max-w-2xl mx-auto">
-                  Thank you for requesting a consultation with Blanca Correa Law. We've received 
+                  Thank you for requesting a consultation with The Correa-Pilgram Firm, PLLC. We've received 
                   your information and will contact you within 24 hours to confirm your appointment.
                 </p>
                 <div className="bg-primary-50 rounded-lg p-6 mb-8">

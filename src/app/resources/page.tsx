@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, FileText, ExternalLink, BookOpen, HelpCircle, Download, Shield } from 'lucide-react';
 
 export const metadata = {
-  title: 'Immigration Resources - Blanca Correa Law',
+  title: 'Immigration Resources - The Correa-Pilgram Firm, PLLC',
   description: 'Helpful immigration resources, guides, and information. Learn about the immigration process, forms, and frequently asked questions.',
 };
 

@@ -132,7 +132,7 @@ export default function Home() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Why Choose Blanca Correa Law
+              Why Choose The Correa-Pilgram Firm, PLLC
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
               Experience the difference of truly bilingual, culturally-informed immigration guidance.

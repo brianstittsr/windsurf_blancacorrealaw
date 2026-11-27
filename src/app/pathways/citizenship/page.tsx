@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Flag, ArrowRight, CheckCircle, Clock, FileText, BookOpen, AlertCircle, Award } from 'lucide-react';
 
 export const metadata = {
-  title: 'Citizenship & Naturalization - Blanca Correa Law',
+  title: 'Citizenship & Naturalization - The Correa-Pilgram Firm, PLLC',
   description: 'Achieve your dream of U.S. citizenship. Expert guidance on naturalization, citizenship tests, and the path to becoming an American citizen in North Carolina.',
 };
 

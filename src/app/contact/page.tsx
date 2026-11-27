@@ -112,7 +112,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold text-neutral-900 mb-1">Office Location</h3>
                     <p className="text-neutral-700">
-                      The Correa Firm<br />
+                      The Correa-Pilgram Firm, PLLC<br />
                       9132 Wooden Road<br />
                       Raleigh, NC 27617
                     </p>

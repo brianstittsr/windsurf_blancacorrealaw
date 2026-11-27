@@ -18,12 +18,12 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: 'Blanca Correa Law - Immigration Attorney in North Carolina',
+  title: 'The Correa-Pilgram Firm, PLLC - Immigration Attorney in North Carolina',
   description: 'Your Bridge to Immigration Success in North Carolina. Bilingual immigration law services with personalized guidance through family-based immigration, employment visas, citizenship, and more.',
   keywords: ['immigration attorney', 'North Carolina', 'Raleigh', 'Durham', 'Chapel Hill', 'bilingual', 'Spanish', 'family immigration', 'citizenship'],
-  authors: [{ name: 'Blanca Correa Law' }],
+  authors: [{ name: 'The Correa-Pilgram Firm, PLLC' }],
   openGraph: {
-    title: 'Blanca Correa Law - Immigration Attorney in North Carolina',
+    title: 'The Correa-Pilgram Firm, PLLC - Immigration Attorney in North Carolina',
     description: 'Your Bridge to Immigration Success in North Carolina',
     type: 'website',
     locale: 'en_US',

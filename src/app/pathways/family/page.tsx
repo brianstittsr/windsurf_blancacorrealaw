@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Heart, ArrowRight, CheckCircle, Clock, FileText, Users, AlertCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Family-Based Immigration - Blanca Correa Law',
+  title: 'Family-Based Immigration - The Correa-Pilgram Firm, PLLC',
   description: 'Reunite with your loved ones through family-based immigration. Expert guidance on spouse visas, parent petitions, and family green cards in North Carolina.',
 };
 

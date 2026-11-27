@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { ArrowRight, Heart, Users, Scale, Shield, FileText, Globe } from 'lucide-react';
 
 export const metadata = {
-  title: 'Immigration Pathways - Blanca Correa Law',
+  title: 'Immigration Pathways - The Correa-Pilgram Firm, PLLC',
   description: 'Explore your immigration options. Family-based immigration, employment visas, citizenship, and humanitarian relief services in North Carolina.',
 };
 
@@ -113,8 +113,8 @@ export default function PathwaysPage() {
             </div>
             <div className="relative hidden lg:block">
               <Image
-                src="/images/statue-liberty.jpg"
-                alt="Statue of Liberty - Symbol of American Immigration"
+                src="/images/family-multigenerational-home.png"
+                alt="Hopeful multigenerational family at home"
                 width={500}
                 height={400}
                 className="rounded-2xl shadow-lg object-cover"

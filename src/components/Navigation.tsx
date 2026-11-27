@@ -22,11 +22,11 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="w-9 h-9 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
-              <span className="text-white font-semibold text-lg">BC</span>
+              <span className="text-white font-semibold text-lg">CP</span>
             </div>
             <div className="hidden sm:block">
               <div className="font-serif font-semibold text-neutral-800 text-lg leading-tight">
-                Blanca Correa Law
+                The Correa-Pilgram Firm, PLLC
               </div>
               <div className="text-xs text-neutral-500">
                 Immigration Attorney
