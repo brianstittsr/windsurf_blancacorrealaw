@@ -48,9 +48,9 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/" className="flex items-center group">
             <Image
-              src="/images/correa-pilgram-logo.jpeg"
+              src="/images/correa-pilgram-logo-trim.png"
               alt={t('logoAlt')}
-              width={1400}
+              width={508}
               height={349}
               className="h-16 lg:h-24 w-auto object-contain transition-transform group-hover:scale-105"
               priority
