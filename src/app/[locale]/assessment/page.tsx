@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
 import { ArrowRight, ArrowLeft, CheckCircle, Heart, Briefcase, Flag, Shield, FileText } from 'lucide-react';
 
 type Answer = string | string[];
@@ -21,6 +22,7 @@ interface AssessmentData {
 }
 
 export default function AssessmentPage() {
+  const t = useTranslations('assessment');
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<AssessmentData>({});
   const [results, setResults] = useState<any>(null);
@@ -42,32 +44,24 @@ export default function AssessmentPage() {
 
     // Family-based immigration
     if (answers.immigrationGoal === 'family' || answers.familyInUS === 'yes') {
-      if (answers.familyRelationship === 'spouse-citizen' || 
-          answers.familyRelationship === 'parent-citizen' || 
+      if (answers.familyRelationship === 'spouse-citizen' ||
+          answers.familyRelationship === 'parent-citizen' ||
           answers.familyRelationship === 'child-citizen') {
         recommendations.push({
-          pathway: 'Family-Based Immigration (Immediate Relative)',
+          pathway: t('recFamImmTitle'),
           icon: Heart,
           priority: 'high',
-          description: 'You may qualify as an immediate relative with no wait time for visa availability.',
-          nextSteps: [
-            'File Form I-130 (Petition for Alien Relative)',
-            'Gather relationship documentation',
-            'Prepare for adjustment of status or consular processing',
-          ],
+          description: t('recFamImmDesc'),
+          nextSteps: [t('recFamImmN1'), t('recFamImmN2'), t('recFamImmN3')],
           link: '/pathways/family',
         });
       } else if (answers.familyInUS === 'yes') {
         recommendations.push({
-          pathway: 'Family-Based Immigration (Preference Category)',
+          pathway: t('recFamPrefTitle'),
           icon: Heart,
           priority: 'medium',
-          description: 'You may qualify under a family preference category, though wait times apply.',
-          nextSteps: [
-            'Determine your preference category',
-            'File Form I-130',
-            'Monitor visa bulletin for priority date',
-          ],
+          description: t('recFamPrefDesc'),
+          nextSteps: [t('recFamPrefN1'), t('recFamPrefN2'), t('recFamPrefN3')],
           link: '/pathways/family',
         });
       }
@@ -77,28 +71,20 @@ export default function AssessmentPage() {
     if (answers.immigrationGoal === 'work' || answers.hasJobOffer === 'yes') {
       if (answers.jobType === 'specialized' || answers.education === 'masters-phd') {
         recommendations.push({
-          pathway: 'Employment-Based Immigration',
+          pathway: t('recEmpTitle'),
           icon: Briefcase,
           priority: 'high',
-          description: 'Your education and job type suggest eligibility for employment-based visas.',
-          nextSteps: [
-            'Explore H-1B, L-1, or O-1 visa options',
-            'Consider EB-2 or EB-1 green card categories',
-            'Work with employer on sponsorship',
-          ],
+          description: t('recEmpDesc'),
+          nextSteps: [t('recEmpN1'), t('recEmpN2'), t('recEmpN3')],
           link: '/pathways/employment',
         });
       } else if (answers.hasJobOffer === 'yes') {
         recommendations.push({
-          pathway: 'Work Visa Options',
+          pathway: t('recWorkTitle'),
           icon: Briefcase,
           priority: 'medium',
-          description: 'Several work visa options may be available based on your job offer.',
-          nextSteps: [
-            'Discuss visa sponsorship with employer',
-            'Explore H-1B, TN, or other work visas',
-            'Gather employment documentation',
-          ],
+          description: t('recWorkDesc'),
+          nextSteps: [t('recWorkN1'), t('recWorkN2'), t('recWorkN3')],
           link: '/pathways/employment',
         });
       }
@@ -106,31 +92,23 @@ export default function AssessmentPage() {
 
     // Citizenship
     if (answers.immigrationGoal === 'citizenship' || answers.currentStatus === 'permanent-resident') {
-      if (answers.yearsAsResident === '5+' || 
+      if (answers.yearsAsResident === '5+' ||
           (answers.yearsAsResident === '3-5' && answers.marriedToCitizen === 'yes')) {
         recommendations.push({
-          pathway: 'U.S. Citizenship (Naturalization)',
+          pathway: t('recCitTitle'),
           icon: Flag,
           priority: 'high',
-          description: 'You appear to meet the basic requirements for naturalization.',
-          nextSteps: [
-            'Verify continuous residence and physical presence',
-            'Prepare Form N-400',
-            'Study for English and civics tests',
-          ],
+          description: t('recCitDesc'),
+          nextSteps: [t('recCitN1'), t('recCitN2'), t('recCitN3')],
           link: '/pathways/citizenship',
         });
       } else if (answers.currentStatus === 'permanent-resident') {
         recommendations.push({
-          pathway: 'Future Citizenship Eligibility',
+          pathway: t('recCitFutTitle'),
           icon: Flag,
           priority: 'low',
-          description: 'You may be eligible for citizenship in the future once you meet the residence requirement.',
-          nextSteps: [
-            'Maintain continuous residence',
-            'Track your eligibility date',
-            'Begin studying for citizenship tests',
-          ],
+          description: t('recCitFutDesc'),
+          nextSteps: [t('recCitFutN1'), t('recCitFutN2'), t('recCitFutN3')],
           link: '/pathways/citizenship',
         });
       }
@@ -139,15 +117,11 @@ export default function AssessmentPage() {
     // Asylum/humanitarian
     if (answers.needProtection === 'yes' || answers.immigrationGoal === 'protection') {
       recommendations.push({
-        pathway: 'Asylum & Humanitarian Relief',
+        pathway: t('recAsyTitle'),
         icon: Shield,
         priority: 'urgent',
-        description: 'You may qualify for asylum or other forms of humanitarian protection.',
-        nextSteps: [
-          'Consult with attorney immediately',
-          'Gather evidence of persecution or harm',
-          'File asylum application within 1 year of arrival (if applicable)',
-        ],
+        description: t('recAsyDesc'),
+        nextSteps: [t('recAsyN1'), t('recAsyN2'), t('recAsyN3')],
         link: '/services',
       });
     }
@@ -155,15 +129,11 @@ export default function AssessmentPage() {
     // Default recommendation if no specific pathway identified
     if (recommendations.length === 0) {
       recommendations.push({
-        pathway: 'Personalized Consultation Recommended',
+        pathway: t('recDefaultTitle'),
         icon: FileText,
         priority: 'medium',
-        description: 'Your situation requires a detailed review to identify the best immigration options.',
-        nextSteps: [
-          'Schedule a consultation',
-          'Bring all relevant documentation',
-          'Discuss your immigration history and goals',
-        ],
+        description: t('recDefaultDesc'),
+        nextSteps: [t('recDefaultN1'), t('recDefaultN2'), t('recDefaultN3')],
         link: '/consultation',
       });
     }
@@ -187,132 +157,132 @@ export default function AssessmentPage() {
   const questions = [
     {
       id: 'immigrationGoal',
-      question: 'What is your primary immigration goal?',
+      question: t('q1'),
       type: 'single',
       options: [
-        { value: 'family', label: 'Reunite with family in the U.S.' },
-        { value: 'work', label: 'Work and live in the U.S.' },
-        { value: 'citizenship', label: 'Become a U.S. citizen' },
-        { value: 'protection', label: 'Seek protection/asylum' },
-        { value: 'other', label: 'Other/Not sure' },
+        { value: 'family', label: t('q1O1') },
+        { value: 'work', label: t('q1O2') },
+        { value: 'citizenship', label: t('q1O3') },
+        { value: 'protection', label: t('q1O4') },
+        { value: 'other', label: t('q1O5') },
       ],
     },
     {
       id: 'currentStatus',
-      question: 'What is your current immigration status?',
+      question: t('q2'),
       type: 'single',
       options: [
-        { value: 'outside-us', label: 'Outside the U.S.' },
-        { value: 'visitor', label: 'Visitor/Tourist visa' },
-        { value: 'student', label: 'Student visa (F-1)' },
-        { value: 'work-visa', label: 'Work visa (H-1B, L-1, etc.)' },
-        { value: 'permanent-resident', label: 'Permanent resident (Green card)' },
-        { value: 'undocumented', label: 'No current legal status' },
-        { value: 'other', label: 'Other' },
+        { value: 'outside-us', label: t('q2O1') },
+        { value: 'visitor', label: t('q2O2') },
+        { value: 'student', label: t('q2O3') },
+        { value: 'work-visa', label: t('q2O4') },
+        { value: 'permanent-resident', label: t('q2O5') },
+        { value: 'undocumented', label: t('q2O6') },
+        { value: 'other', label: t('q2O7') },
       ],
     },
     {
       id: 'familyInUS',
-      question: 'Do you have family members who are U.S. citizens or permanent residents?',
+      question: t('q3'),
       type: 'single',
       options: [
-        { value: 'yes', label: 'Yes' },
-        { value: 'no', label: 'No' },
+        { value: 'yes', label: t('yes') },
+        { value: 'no', label: t('no') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.immigrationGoal === 'family' || answers.immigrationGoal === 'other',
     },
     {
       id: 'familyRelationship',
-      question: 'What is your relationship to your U.S. family member?',
+      question: t('q4'),
       type: 'single',
       options: [
-        { value: 'spouse-citizen', label: 'Spouse of U.S. citizen' },
-        { value: 'spouse-resident', label: 'Spouse of permanent resident' },
-        { value: 'parent-citizen', label: 'Parent of U.S. citizen (21+)' },
-        { value: 'child-citizen', label: 'Child (under 21) of U.S. citizen' },
-        { value: 'adult-child', label: 'Adult child of U.S. citizen' },
-        { value: 'sibling', label: 'Sibling of U.S. citizen (21+)' },
-        { value: 'other', label: 'Other relationship' },
+        { value: 'spouse-citizen', label: t('q4O1') },
+        { value: 'spouse-resident', label: t('q4O2') },
+        { value: 'parent-citizen', label: t('q4O3') },
+        { value: 'child-citizen', label: t('q4O4') },
+        { value: 'adult-child', label: t('q4O5') },
+        { value: 'sibling', label: t('q4O6') },
+        { value: 'other', label: t('q4O7') },
       ],
       showIf: (answers: AssessmentData) => answers.familyInUS === 'yes',
     },
     {
       id: 'hasJobOffer',
-      question: 'Do you have a job offer from a U.S. employer?',
+      question: t('q5'),
       type: 'single',
       options: [
-        { value: 'yes', label: 'Yes, I have a job offer' },
-        { value: 'current', label: 'Yes, I currently work for a U.S. employer' },
-        { value: 'no', label: 'No' },
+        { value: 'yes', label: t('q5O1') },
+        { value: 'current', label: t('q5O2') },
+        { value: 'no', label: t('no') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.immigrationGoal === 'work' || answers.immigrationGoal === 'other',
     },
     {
       id: 'jobType',
-      question: 'What type of position is it?',
+      question: t('q6'),
       type: 'single',
       options: [
-        { value: 'specialized', label: 'Specialized/Professional (requires degree)' },
-        { value: 'executive', label: 'Executive/Managerial' },
-        { value: 'skilled', label: 'Skilled worker' },
-        { value: 'other', label: 'Other' },
+        { value: 'specialized', label: t('q6O1') },
+        { value: 'executive', label: t('q6O2') },
+        { value: 'skilled', label: t('q6O3') },
+        { value: 'other', label: t('other') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.hasJobOffer === 'yes' || answers.hasJobOffer === 'current',
     },
     {
       id: 'education',
-      question: 'What is your highest level of education?',
+      question: t('q7'),
       type: 'single',
       options: [
-        { value: 'high-school', label: 'High school or equivalent' },
-        { value: 'bachelors', label: 'Bachelor\'s degree' },
-        { value: 'masters-phd', label: 'Master\'s or Doctorate' },
-        { value: 'other', label: 'Other' },
+        { value: 'high-school', label: t('q7O1') },
+        { value: 'bachelors', label: t('q7O2') },
+        { value: 'masters-phd', label: t('q7O3') },
+        { value: 'other', label: t('other') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.immigrationGoal === 'work' || answers.hasJobOffer === 'yes',
     },
     {
       id: 'yearsAsResident',
-      question: 'How long have you been a permanent resident?',
+      question: t('q8'),
       type: 'single',
       options: [
-        { value: 'less-3', label: 'Less than 3 years' },
-        { value: '3-5', label: '3-5 years' },
-        { value: '5+', label: 'More than 5 years' },
+        { value: 'less-3', label: t('q8O1') },
+        { value: '3-5', label: t('q8O2') },
+        { value: '5+', label: t('q8O3') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.currentStatus === 'permanent-resident' || answers.immigrationGoal === 'citizenship',
     },
     {
       id: 'marriedToCitizen',
-      question: 'Are you married to a U.S. citizen?',
+      question: t('q9'),
       type: 'single',
       options: [
-        { value: 'yes', label: 'Yes, for 3+ years' },
-        { value: 'yes-recent', label: 'Yes, less than 3 years' },
-        { value: 'no', label: 'No' },
+        { value: 'yes', label: t('q9O1') },
+        { value: 'yes-recent', label: t('q9O2') },
+        { value: 'no', label: t('no') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.currentStatus === 'permanent-resident' && answers.yearsAsResident === '3-5',
     },
     {
       id: 'needProtection',
-      question: 'Are you fleeing persecution or in need of humanitarian protection?',
+      question: t('q10'),
       type: 'single',
       options: [
-        { value: 'yes', label: 'Yes' },
-        { value: 'no', label: 'No' },
+        { value: 'yes', label: t('yes') },
+        { value: 'no', label: t('no') },
       ],
-      showIf: (answers: AssessmentData) => 
+      showIf: (answers: AssessmentData) =>
         answers.immigrationGoal === 'protection' || answers.currentStatus === 'undocumented',
     },
   ];
 
-  const visibleQuestions = questions.filter(q => 
+  const visibleQuestions = questions.filter(q =>
     !q.showIf || q.showIf(answers)
   );
 
@@ -326,10 +296,10 @@ export default function AssessmentPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-display font-bold text-neutral-900 mb-4">
-              Immigration Pathway Assessment
+              {t('heroTitle')}
             </h1>
             <p className="text-body text-neutral-700">
-              Answer a few questions to discover which immigration options may be right for you.
+              {t('heroText')}
             </p>
           </div>
         </div>
@@ -342,14 +312,14 @@ export default function AssessmentPage() {
             <div className="max-w-3xl mx-auto">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-neutral-700">
-                  Question {step + 1} of {visibleQuestions.length}
+                  {t('questionOf', { current: step + 1, total: visibleQuestions.length })}
                 </span>
                 <span className="text-sm font-medium text-neutral-700">
-                  {Math.round(progress)}% Complete
+                  {t('percentComplete', { percent: Math.round(progress) })}
                 </span>
               </div>
               <div className="w-full bg-neutral-200 rounded-full h-2">
-                <div 
+                <div
                   className="bg-primary h-2 rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
@@ -403,17 +373,17 @@ export default function AssessmentPage() {
                           className="flex-1 btn-outline inline-flex items-center justify-center gap-2"
                         >
                           <ArrowLeft className="w-5 h-5" />
-                          Previous
+                          {t('previous')}
                         </button>
                       )}
-                      
+
                       {step < visibleQuestions.length - 1 ? (
                         <button
                           onClick={nextStep}
                           disabled={!answers[currentQuestion.id as keyof AssessmentData]}
                           className="flex-1 btn-primary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
                         >
-                          Next
+                          {t('next')}
                           <ArrowRight className="w-5 h-5" />
                         </button>
                       ) : (
@@ -422,7 +392,7 @@ export default function AssessmentPage() {
                           disabled={!answers[currentQuestion.id as keyof AssessmentData]}
                           className="flex-1 btn-primary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
                         >
-                          See Results
+                          {t('seeResults')}
                           <CheckCircle className="w-5 h-5" />
                         </button>
                       )}
@@ -438,10 +408,10 @@ export default function AssessmentPage() {
                     <CheckCircle className="w-10 h-10 text-green-600" />
                   </div>
                   <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-                    Your Assessment Results
+                    {t('resultsTitle')}
                   </h2>
                   <p className="text-neutral-700 max-w-2xl mx-auto">
-                    Based on your answers, here are the immigration pathways that may be available to you.
+                    {t('resultsText')}
                   </p>
                 </div>
 
@@ -455,7 +425,7 @@ export default function AssessmentPage() {
                   };
 
                   return (
-                    <div 
+                    <div
                       key={index}
                       className={`bg-white rounded-pathway shadow-card p-8 border-l-4 ${priorityColors[result.priority as keyof typeof priorityColors]}`}
                     >
@@ -475,7 +445,7 @@ export default function AssessmentPage() {
 
                       <div className="mb-6">
                         <h4 className="font-semibold text-neutral-900 mb-3">
-                          Recommended Next Steps:
+                          {t('nextStepsLabel')}
                         </h4>
                         <ul className="space-y-2">
                           {result.nextSteps.map((step: string, i: number) => (
@@ -487,11 +457,11 @@ export default function AssessmentPage() {
                         </ul>
                       </div>
 
-                      <Link 
+                      <Link
                         href={result.link}
                         className="btn-primary inline-flex items-center gap-2"
                       >
-                        Learn More
+                        {t('learnMore')}
                         <ArrowRight className="w-5 h-5" />
                       </Link>
                     </div>
@@ -500,15 +470,14 @@ export default function AssessmentPage() {
 
                 <div className="bg-primary-50 rounded-lg p-8 text-center">
                   <h3 className="text-xl font-bold text-neutral-900 mb-4">
-                    Ready to Take the Next Step?
+                    {t('ctaTitle')}
                   </h3>
                   <p className="text-neutral-700 mb-6">
-                    This assessment provides general guidance. Schedule a consultation for a detailed 
-                    evaluation of your specific situation and personalized legal advice.
+                    {t('ctaText')}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/consultation" className="btn-primary inline-flex items-center justify-center gap-2">
-                      Schedule Consultation
+                      {t('ctaButton')}
                       <ArrowRight className="w-5 h-5" />
                     </Link>
                     <button
@@ -519,7 +488,7 @@ export default function AssessmentPage() {
                       }}
                       className="btn-outline inline-flex items-center justify-center gap-2"
                     >
-                      Start Over
+                      {t('startOver')}
                     </button>
                   </div>
                 </div>
@@ -534,9 +503,7 @@ export default function AssessmentPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm text-neutral-600">
-              <strong>Disclaimer:</strong> This assessment tool provides general information only and 
-              does not constitute legal advice. Immigration law is complex and individual circumstances 
-              vary. Please consult with an immigration attorney for advice specific to your situation.
+              <strong>{t('disclaimerLabel')}</strong> {t('disclaimerText')}
             </p>
           </div>
         </div>

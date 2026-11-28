@@ -2,9 +2,13 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import { Calendar, Clock, User, Mail, Phone, MessageSquare, CheckCircle } from 'lucide-react';
 
 export default function ConsultationPage() {
+  const t = useTranslations('consultation');
+  const router = useRouter();
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     // Personal Info
@@ -13,19 +17,19 @@ export default function ConsultationPage() {
     email: '',
     phone: '',
     language: 'en',
-    
+
     // Consultation Details
     consultationType: '',
     preferredDate: '',
     preferredTime: '',
     alternateDate: '',
     alternateTime: '',
-    
+
     // Case Information
     caseType: '',
     urgency: 'normal',
     description: '',
-    
+
     // Additional
     hearAboutUs: '',
   });
@@ -39,41 +43,42 @@ export default function ConsultationPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     try {
       // Import API client dynamically
       const { consultationApi } = await import('@/lib/api');
-      
+
       // Submit to backend API
       const response = await consultationApi.create(formData);
-      
+
       if (response.success) {
         setStep(4); // Go to confirmation
       } else {
-        // Handle error - could add error state here
         console.error('Submission failed:', response.error);
-        alert('Failed to submit consultation request. Please try again.');
+        alert(t('alertFailed'));
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      alert('Failed to connect to server. Please try again.');
+      alert(t('alertError'));
     }
   };
 
   const consultationTypes = [
-    { value: 'in-person', label: 'In-Person Consultation', description: 'Meet at our Raleigh office' },
-    { value: 'phone', label: 'Phone Consultation', description: 'Convenient phone call' },
-    { value: 'video', label: 'Video Consultation', description: 'Virtual meeting via Zoom' },
+    { value: 'in-person', label: t('type1Label'), description: t('type1Desc') },
+    { value: 'phone', label: t('type2Label'), description: t('type2Desc') },
+    { value: 'video', label: t('type3Label'), description: t('type3Desc') },
   ];
 
   const caseTypes = [
-    'Family-Based Immigration',
-    'Employment Visa',
-    'Citizenship/Naturalization',
-    'Asylum/Humanitarian Relief',
-    'Deportation Defense',
-    'Other',
+    { value: 'family', label: t('case1') },
+    { value: 'employment', label: t('case2') },
+    { value: 'citizenship', label: t('case3') },
+    { value: 'asylum', label: t('case4') },
+    { value: 'deportation', label: t('case5') },
+    { value: 'other', label: t('case6') },
   ];
+
+  const stepLabels = [t('step1Label'), t('step2Label'), t('step3Label')];
 
   return (
     <main className="min-h-screen bg-neutral-50">
@@ -83,17 +88,16 @@ export default function ConsultationPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
               <h1 className="text-display font-serif font-bold text-neutral-900 mb-4">
-                Schedule Your Consultation
+                {t('heroTitle')}
               </h1>
               <p className="text-body text-neutral-700">
-                Take the first step toward your immigration goals. Schedule a personalized 
-                consultation to discuss your case and explore your options.
+                {t('heroText')}
               </p>
             </div>
             <div className="relative hidden lg:block">
               <Image
                 src="/images/attorney-listening-couple.png"
-                alt="Attorney listening to an immigrant couple"
+                alt={t('heroImageAlt')}
                 width={500}
                 height={350}
                 className="rounded-2xl shadow-xl object-cover"
@@ -114,8 +118,8 @@ export default function ConsultationPage() {
                   <div key={stepNum} className="flex items-center flex-1">
                     <div className="flex items-center">
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${
-                        step >= stepNum 
-                          ? 'bg-primary text-white' 
+                        step >= stepNum
+                          ? 'bg-primary text-white'
                           : 'bg-neutral-200 text-neutral-600'
                       }`}>
                         {step > stepNum ? <CheckCircle className="w-6 h-6" /> : stepNum}
@@ -123,9 +127,7 @@ export default function ConsultationPage() {
                       <span className={`ml-3 font-medium hidden sm:inline ${
                         step >= stepNum ? 'text-neutral-900' : 'text-neutral-500'
                       }`}>
-                        {stepNum === 1 && 'Personal Info'}
-                        {stepNum === 2 && 'Consultation Details'}
-                        {stepNum === 3 && 'Case Information'}
+                        {stepLabels[stepNum - 1]}
                       </span>
                     </div>
                     {stepNum < 3 && (
@@ -153,17 +155,17 @@ export default function ConsultationPage() {
                     <div className="space-y-6">
                       <div>
                         <h2 className="text-h2 font-bold text-neutral-900 mb-2">
-                          Personal Information
+                          {t('step1Title')}
                         </h2>
                         <p className="text-neutral-600">
-                          Let us know how to reach you.
+                          {t('step1Text')}
                         </p>
                       </div>
 
                       <div className="grid md:grid-cols-2 gap-6">
                         <div>
                           <label htmlFor="firstName" className="block text-sm font-semibold text-neutral-900 mb-2">
-                            First Name *
+                            {t('fieldFirstName')}
                           </label>
                           <input
                             type="text"
@@ -178,7 +180,7 @@ export default function ConsultationPage() {
 
                         <div>
                           <label htmlFor="lastName" className="block text-sm font-semibold text-neutral-900 mb-2">
-                            Last Name *
+                            {t('fieldLastName')}
                           </label>
                           <input
                             type="text"
@@ -194,7 +196,7 @@ export default function ConsultationPage() {
 
                       <div>
                         <label htmlFor="email" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          Email Address *
+                          {t('fieldEmail')}
                         </label>
                         <input
                           type="email"
@@ -209,7 +211,7 @@ export default function ConsultationPage() {
 
                       <div>
                         <label htmlFor="phone" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          Phone Number *
+                          {t('fieldPhone')}
                         </label>
                         <input
                           type="tel"
@@ -224,7 +226,7 @@ export default function ConsultationPage() {
 
                       <div>
                         <label htmlFor="language" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          Preferred Language *
+                          {t('fieldLanguage')}
                         </label>
                         <select
                           id="language"
@@ -244,7 +246,7 @@ export default function ConsultationPage() {
                         onClick={() => setStep(2)}
                         className="w-full btn-primary"
                       >
-                        Continue
+                        {t('continue')}
                       </button>
                     </div>
                   )}
@@ -254,16 +256,16 @@ export default function ConsultationPage() {
                     <div className="space-y-6">
                       <div>
                         <h2 className="text-h2 font-bold text-neutral-900 mb-2">
-                          Consultation Details
+                          {t('step2Title')}
                         </h2>
                         <p className="text-neutral-600">
-                          Choose your preferred consultation format and time.
+                          {t('step2Text')}
                         </p>
                       </div>
 
                       <div>
                         <label className="block text-sm font-semibold text-neutral-900 mb-3">
-                          Consultation Type *
+                          {t('fieldConsultType')}
                         </label>
                         <div className="space-y-3">
                           {consultationTypes.map((type) => (
@@ -295,7 +297,7 @@ export default function ConsultationPage() {
                       <div className="grid md:grid-cols-2 gap-6">
                         <div>
                           <label htmlFor="preferredDate" className="block text-sm font-semibold text-neutral-900 mb-2">
-                            Preferred Date *
+                            {t('fieldPrefDate')}
                           </label>
                           <input
                             type="date"
@@ -311,7 +313,7 @@ export default function ConsultationPage() {
 
                         <div>
                           <label htmlFor="preferredTime" className="block text-sm font-semibold text-neutral-900 mb-2">
-                            Preferred Time *
+                            {t('fieldPrefTime')}
                           </label>
                           <select
                             id="preferredTime"
@@ -321,7 +323,7 @@ export default function ConsultationPage() {
                             onChange={handleChange}
                             className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                           >
-                            <option value="">Select a time</option>
+                            <option value="">{t('selectTime')}</option>
                             <option value="09:00">9:00 AM</option>
                             <option value="10:00">10:00 AM</option>
                             <option value="11:00">11:00 AM</option>
@@ -336,7 +338,7 @@ export default function ConsultationPage() {
                       <div className="grid md:grid-cols-2 gap-6">
                         <div>
                           <label htmlFor="alternateDate" className="block text-sm font-semibold text-neutral-900 mb-2">
-                            Alternate Date
+                            {t('fieldAltDate')}
                           </label>
                           <input
                             type="date"
@@ -351,7 +353,7 @@ export default function ConsultationPage() {
 
                         <div>
                           <label htmlFor="alternateTime" className="block text-sm font-semibold text-neutral-900 mb-2">
-                            Alternate Time
+                            {t('fieldAltTime')}
                           </label>
                           <select
                             id="alternateTime"
@@ -360,7 +362,7 @@ export default function ConsultationPage() {
                             onChange={handleChange}
                             className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                           >
-                            <option value="">Select a time</option>
+                            <option value="">{t('selectTime')}</option>
                             <option value="09:00">9:00 AM</option>
                             <option value="10:00">10:00 AM</option>
                             <option value="11:00">11:00 AM</option>
@@ -378,14 +380,14 @@ export default function ConsultationPage() {
                           onClick={() => setStep(1)}
                           className="flex-1 btn-outline"
                         >
-                          Back
+                          {t('back')}
                         </button>
                         <button
                           type="button"
                           onClick={() => setStep(3)}
                           className="flex-1 btn-primary"
                         >
-                          Continue
+                          {t('continue')}
                         </button>
                       </div>
                     </div>
@@ -396,16 +398,16 @@ export default function ConsultationPage() {
                     <div className="space-y-6">
                       <div>
                         <h2 className="text-h2 font-bold text-neutral-900 mb-2">
-                          Case Information
+                          {t('step3Title')}
                         </h2>
                         <p className="text-neutral-600">
-                          Tell us about your immigration needs.
+                          {t('step3Text')}
                         </p>
                       </div>
 
                       <div>
                         <label htmlFor="caseType" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          Type of Immigration Case *
+                          {t('fieldCaseType')}
                         </label>
                         <select
                           id="caseType"
@@ -415,16 +417,16 @@ export default function ConsultationPage() {
                           onChange={handleChange}
                           className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                         >
-                          <option value="">Select case type</option>
+                          <option value="">{t('selectCaseType')}</option>
                           {caseTypes.map((type) => (
-                            <option key={type} value={type}>{type}</option>
+                            <option key={type.value} value={type.value}>{type.label}</option>
                           ))}
                         </select>
                       </div>
 
                       <div>
                         <label htmlFor="urgency" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          Urgency Level *
+                          {t('fieldUrgency')}
                         </label>
                         <select
                           id="urgency"
@@ -434,16 +436,16 @@ export default function ConsultationPage() {
                           onChange={handleChange}
                           className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                         >
-                          <option value="normal">Normal - No immediate deadline</option>
-                          <option value="soon">Soon - Within 1-3 months</option>
-                          <option value="urgent">Urgent - Within 1 month</option>
-                          <option value="emergency">Emergency - Immediate attention needed</option>
+                          <option value="normal">{t('urgencyNormal')}</option>
+                          <option value="soon">{t('urgencySoon')}</option>
+                          <option value="urgent">{t('urgencyUrgent')}</option>
+                          <option value="emergency">{t('urgencyEmergency')}</option>
                         </select>
                       </div>
 
                       <div>
                         <label htmlFor="description" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          Brief Description of Your Case *
+                          {t('fieldDescription')}
                         </label>
                         <textarea
                           id="description"
@@ -453,13 +455,13 @@ export default function ConsultationPage() {
                           onChange={handleChange}
                           rows={6}
                           className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
-                          placeholder="Please provide a brief overview of your immigration situation and what you hope to achieve..."
+                          placeholder={t('fieldDescriptionPh')}
                         />
                       </div>
 
                       <div>
                         <label htmlFor="hearAboutUs" className="block text-sm font-semibold text-neutral-900 mb-2">
-                          How did you hear about us?
+                          {t('fieldHear')}
                         </label>
                         <select
                           id="hearAboutUs"
@@ -468,12 +470,12 @@ export default function ConsultationPage() {
                           onChange={handleChange}
                           className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                         >
-                          <option value="">Select an option</option>
-                          <option value="google">Google Search</option>
-                          <option value="referral">Referral from friend/family</option>
-                          <option value="social">Social Media</option>
-                          <option value="community">Community Organization</option>
-                          <option value="other">Other</option>
+                          <option value="">{t('selectOption')}</option>
+                          <option value="google">{t('hearGoogle')}</option>
+                          <option value="referral">{t('hearReferral')}</option>
+                          <option value="social">{t('hearSocial')}</option>
+                          <option value="community">{t('hearCommunity')}</option>
+                          <option value="other">{t('hearOther')}</option>
                         </select>
                       </div>
 
@@ -483,13 +485,13 @@ export default function ConsultationPage() {
                           onClick={() => setStep(2)}
                           className="flex-1 btn-outline"
                         >
-                          Back
+                          {t('back')}
                         </button>
                         <button
                           type="submit"
                           className="flex-1 btn-primary"
                         >
-                          Submit Request
+                          {t('submit')}
                         </button>
                       </div>
                     </div>
@@ -503,34 +505,33 @@ export default function ConsultationPage() {
                   <CheckCircle className="w-10 h-10 text-green-600" />
                 </div>
                 <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-                  Consultation Request Received!
+                  {t('confirmTitle')}
                 </h2>
                 <p className="text-neutral-700 mb-8 max-w-2xl mx-auto">
-                  Thank you for requesting a consultation with The Correa-Pilgram Firm, PLLC. We've received 
-                  your information and will contact you within 24 hours to confirm your appointment.
+                  {t('confirmText')}
                 </p>
                 <div className="bg-primary-50 rounded-lg p-6 mb-8">
-                  <h3 className="font-semibold text-neutral-900 mb-3">What happens next?</h3>
+                  <h3 className="font-semibold text-neutral-900 mb-3">{t('nextTitle')}</h3>
                   <ul className="text-left space-y-2 text-neutral-700">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span>We'll review your consultation request</span>
+                      <span>{t('next1')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span>A team member will contact you to confirm your appointment</span>
+                      <span>{t('next2')}</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                      <span>You'll receive a confirmation email with preparation instructions</span>
+                      <span>{t('next3')}</span>
                     </li>
                   </ul>
                 </div>
                 <button
-                  onClick={() => window.location.href = '/'}
+                  onClick={() => router.push('/')}
                   className="btn-primary"
                 >
-                  Return to Homepage
+                  {t('returnHome')}
                 </button>
               </div>
             )}

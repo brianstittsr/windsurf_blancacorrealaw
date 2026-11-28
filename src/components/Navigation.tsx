@@ -1,20 +1,45 @@
 'use client';
 
-import Link from 'next/link';
+import { Link, usePathname } from '@/i18n/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Menu, X, Phone, Globe } from 'lucide-react';
 
 export default function Navigation() {
+  const t = useTranslations('nav');
+  const locale = useLocale();
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const navLinks = [
-    { href: '/about', label: 'About' },
-    { href: '/services', label: 'Services' },
-    { href: '/pathways', label: 'Immigration Pathways' },
-    { href: '/resources', label: 'Resources' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/about', label: t('about') },
+    { href: '/services', label: t('services') },
+    { href: '/pathways', label: t('pathways') },
+    { href: '/resources', label: t('resources') },
+    { href: '/contact', label: t('contact') },
   ];
+
+  const switcher = (
+    <div className="flex items-center gap-1.5 text-sm font-medium" aria-label={t('language')}>
+      <Globe className="w-4 h-4 text-neutral-500" />
+      <Link
+        href={pathname}
+        locale="en"
+        className={locale === 'en' ? 'text-primary font-semibold' : 'text-neutral-500 hover:text-primary'}
+      >
+        EN
+      </Link>
+      <span className="text-neutral-300">|</span>
+      <Link
+        href={pathname}
+        locale="es"
+        className={locale === 'es' ? 'text-primary font-semibold' : 'text-neutral-500 hover:text-primary'}
+      >
+        ES
+      </Link>
+    </div>
+  );
 
   return (
     <nav className="bg-white/95 backdrop-blur-sm border-b border-neutral-200 sticky top-0 z-50">
@@ -24,7 +49,7 @@ export default function Navigation() {
           <Link href="/" className="flex items-center group">
             <Image
               src="/images/correa-pilgram-logo.jpeg"
-              alt="The Correa-Pilgram Firm, PLLC"
+              alt={t('logoAlt')}
               width={1400}
               height={349}
               className="h-16 lg:h-24 w-auto object-contain transition-transform group-hover:scale-105"
@@ -47,6 +72,8 @@ export default function Navigation() {
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-4">
+            {switcher}
+
             {/* Phone */}
             <a
               href="tel:+19195613670"
@@ -61,22 +88,25 @@ export default function Navigation() {
               href="/consultation"
               className="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary-600 transition-colors"
             >
-              Schedule Consultation
+              {t('scheduleConsultation')}
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg hover:bg-neutral-100 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-neutral-700" />
-            ) : (
-              <Menu className="w-6 h-6 text-neutral-700" />
-            )}
-          </button>
+          {/* Mobile actions: language switcher + menu button */}
+          <div className="lg:hidden flex items-center gap-4">
+            {switcher}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 rounded-lg hover:bg-neutral-100 transition-colors"
+              aria-label={t('toggleMenu')}
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6 text-neutral-700" />
+              ) : (
+                <Menu className="w-6 h-6 text-neutral-700" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -110,7 +140,7 @@ export default function Navigation() {
                   className="btn-primary text-center"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Schedule Consultation
+                  {t('scheduleConsultation')}
                 </Link>
               </div>
             </div>

@@ -2,9 +2,12 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 
 export default function ContactPage() {
+  const t = useTranslations('contact');
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,17 +24,17 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
-    
+
     try {
       // Import API client dynamically to avoid SSR issues
       const { contactApi } = await import('@/lib/api');
-      
+
       // Submit to backend API
       const response = await contactApi.create(formData);
-      
+
       if (response.success) {
         setSubmitStatus('success');
-        
+
         // Reset form after success
         setTimeout(() => {
           setFormData({
@@ -70,17 +73,16 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
               <h1 className="text-display font-serif font-bold text-neutral-900 mb-6">
-                Contact Us
+                {t('heroTitle')}
               </h1>
               <p className="text-body text-neutral-700">
-                Have questions about your immigration case? We're here to help. 
-                Reach out to schedule a consultation or get answers to your questions.
+                {t('heroText')}
               </p>
             </div>
             <div className="relative hidden lg:block">
               <Image
                 src="/images/office-welcome.jpg"
-                alt="Welcoming Law Office"
+                alt={t('heroImageAlt')}
                 width={600}
                 height={400}
                 className="rounded-2xl shadow-xl object-cover"
@@ -98,7 +100,7 @@ export default function ContactPage() {
             {/* Contact Information */}
             <div>
               <h2 className="text-h2 font-bold text-neutral-900 mb-8">
-                Get In Touch
+                {t('getInTouch')}
               </h2>
 
               <div className="space-y-6 mb-12">
@@ -110,19 +112,19 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-neutral-900 mb-1">Office Location</h3>
+                    <h3 className="font-semibold text-neutral-900 mb-1">{t('officeLocation')}</h3>
                     <p className="text-neutral-700">
                       The Correa-Pilgram Firm, PLLC<br />
                       9132 Wooden Road<br />
                       Raleigh, NC 27617
                     </p>
-                    <a 
-                      href="https://maps.google.com" 
-                      target="_blank" 
+                    <a
+                      href="https://maps.google.com"
+                      target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary hover:text-primary-600 text-sm font-medium mt-2 inline-block"
                     >
-                      Get Directions →
+                      {t('getDirections')}
                     </a>
                   </div>
                 </div>
@@ -135,15 +137,15 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-neutral-900 mb-1">Phone</h3>
-                    <a 
-                      href="tel:+19195613670" 
+                    <h3 className="font-semibold text-neutral-900 mb-1">{t('phoneLabel')}</h3>
+                    <a
+                      href="tel:+19195613670"
                       className="text-neutral-700 hover:text-secondary transition-colors"
                     >
                       (919) 561-3670
                     </a>
                     <p className="text-sm text-neutral-600 mt-1">
-                      Se habla español
+                      {t('seHabla')}
                     </p>
                   </div>
                 </div>
@@ -156,9 +158,9 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-neutral-900 mb-1">Email</h3>
-                    <a 
-                      href="mailto:AttorneyBlancaCorrea@gmail.com" 
+                    <h3 className="font-semibold text-neutral-900 mb-1">{t('emailLabel')}</h3>
+                    <a
+                      href="mailto:AttorneyBlancaCorrea@gmail.com"
                       className="text-neutral-700 hover:text-accent-700 transition-colors"
                     >
                       AttorneyBlancaCorrea@gmail.com
@@ -174,11 +176,11 @@ export default function ContactPage() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-neutral-900 mb-1">Office Hours</h3>
+                    <h3 className="font-semibold text-neutral-900 mb-1">{t('hoursLabel')}</h3>
                     <div className="text-neutral-700 space-y-1">
-                      <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
-                      <p>Saturday: By Appointment</p>
-                      <p>Sunday: Closed</p>
+                      <p>{t('weekday')}</p>
+                      <p>{t('saturday')}</p>
+                      <p>{t('sunday')}</p>
                     </div>
                   </div>
                 </div>
@@ -189,7 +191,7 @@ export default function ContactPage() {
                 <div className="w-full h-full flex items-center justify-center text-neutral-400">
                   <div className="text-center">
                     <MapPin className="w-12 h-12 mx-auto mb-2" />
-                    <p className="text-sm">Map Integration</p>
+                    <p className="text-sm">{t('mapPlaceholder')}</p>
                   </div>
                 </div>
               </div>
@@ -199,14 +201,14 @@ export default function ContactPage() {
             <div>
               <div className="bg-neutral-50 rounded-pathway p-8">
                 <h2 className="text-h2 font-bold text-neutral-900 mb-6">
-                  Send Us a Message
+                  {t('formTitle')}
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Name */}
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-neutral-900 mb-2">
-                      Full Name *
+                      {t('fieldName')}
                     </label>
                     <input
                       type="text"
@@ -216,14 +218,14 @@ export default function ContactPage() {
                       value={formData.name}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                      placeholder="Your full name"
+                      placeholder={t('fieldNamePh')}
                     />
                   </div>
 
                   {/* Email */}
                   <div>
                     <label htmlFor="email" className="block text-sm font-semibold text-neutral-900 mb-2">
-                      Email Address *
+                      {t('fieldEmail')}
                     </label>
                     <input
                       type="email"
@@ -233,14 +235,14 @@ export default function ContactPage() {
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                      placeholder="your.email@example.com"
+                      placeholder={t('fieldEmailPh')}
                     />
                   </div>
 
                   {/* Phone */}
                   <div>
                     <label htmlFor="phone" className="block text-sm font-semibold text-neutral-900 mb-2">
-                      Phone Number
+                      {t('fieldPhone')}
                     </label>
                     <input
                       type="tel"
@@ -256,7 +258,7 @@ export default function ContactPage() {
                   {/* Preferred Language */}
                   <div>
                     <label htmlFor="language" className="block text-sm font-semibold text-neutral-900 mb-2">
-                      Preferred Language *
+                      {t('fieldLanguage')}
                     </label>
                     <select
                       id="language"
@@ -274,7 +276,7 @@ export default function ContactPage() {
                   {/* Subject */}
                   <div>
                     <label htmlFor="subject" className="block text-sm font-semibold text-neutral-900 mb-2">
-                      Subject *
+                      {t('fieldSubject')}
                     </label>
                     <input
                       type="text"
@@ -284,14 +286,14 @@ export default function ContactPage() {
                       value={formData.subject}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                      placeholder="How can we help you?"
+                      placeholder={t('fieldSubjectPh')}
                     />
                   </div>
 
                   {/* Message */}
                   <div>
                     <label htmlFor="message" className="block text-sm font-semibold text-neutral-900 mb-2">
-                      Message *
+                      {t('fieldMessage')}
                     </label>
                     <textarea
                       id="message"
@@ -301,7 +303,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       rows={6}
                       className="w-full px-4 py-3 rounded-lg border border-neutral-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
-                      placeholder="Tell us about your immigration needs..."
+                      placeholder={t('fieldMessagePh')}
                     />
                   </div>
 
@@ -314,12 +316,12 @@ export default function ContactPage() {
                     {isSubmitting ? (
                       <>
                         <span className="animate-spin">⏳</span>
-                        Sending...
+                        {t('sending')}
                       </>
                     ) : (
                       <>
                         <Send className="w-5 h-5" />
-                        Send Message
+                        {t('sendButton')}
                       </>
                     )}
                   </button>
@@ -327,23 +329,22 @@ export default function ContactPage() {
                   {/* Success Message */}
                   {submitStatus === 'success' && (
                     <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
-                      <p className="font-semibold">Message sent successfully!</p>
-                      <p className="text-sm">We'll get back to you within 24 hours.</p>
+                      <p className="font-semibold">{t('successTitle')}</p>
+                      <p className="text-sm">{t('successText')}</p>
                     </div>
                   )}
 
                   {/* Error Message */}
                   {submitStatus === 'error' && (
                     <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
-                      <p className="font-semibold">Something went wrong.</p>
-                      <p className="text-sm">Please try again or call us directly.</p>
+                      <p className="font-semibold">{t('errorTitle')}</p>
+                      <p className="text-sm">{t('errorText')}</p>
                     </div>
                   )}
 
                   {/* Privacy Note */}
                   <p className="text-xs text-neutral-600">
-                    By submitting this form, you agree to our privacy policy. We will never share 
-                    your information with third parties.
+                    {t('privacyNote')}
                   </p>
                 </form>
               </div>
@@ -357,18 +358,17 @@ export default function ContactPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
             <h3 className="text-xl font-bold text-neutral-900 mb-3">
-              Need Urgent Immigration Help?
+              {t('urgentTitle')}
             </h3>
             <p className="text-neutral-700 mb-6">
-              If you're facing an immigration emergency or deportation proceedings, 
-              please call us immediately for urgent assistance.
+              {t('urgentText')}
             </p>
-            <a 
-              href="tel:+19195613670" 
+            <a
+              href="tel:+19195613670"
               className="btn-primary inline-flex items-center gap-2"
             >
               <Phone className="w-5 h-5" />
-              Call Now: (919) 561-3670
+              {t('urgentButton')}
             </a>
           </div>
         </div>

@@ -1,13 +1,9 @@
-// i18n middleware disabled - English only
-// import createMiddleware from 'next-intl/middleware';
-// import { locales } from './i18n';
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
 
-// export default createMiddleware({
-//   locales,
-//   defaultLocale: 'en',
-//   localePrefix: 'always'
-// });
+export default createMiddleware(routing);
 
 export const config = {
-  matcher: []
+  // Skip all paths that should not be internationalized (api, _next, files)
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
 };

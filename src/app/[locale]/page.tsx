@@ -1,22 +1,30 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 import Image from 'next/image';
-import { 
-  ArrowRight, 
-  Shield, 
-  Heart, 
-  Scale, 
-  FileText, 
-  Users, 
+import {
+  ArrowRight,
+  Shield,
+  Scale,
+  FileText,
+  Users,
   Globe,
-  CheckCircle,
-  Clock,
   MessageCircle,
-  Award,
-  Lock
+  Lock,
+  Languages
 } from 'lucide-react';
 import SectionDivider from '@/components/SectionDivider';
 
-export default function Home() {
+export default function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('home');
+
   return (
     <main className="min-h-screen bg-neutral-50">
       {/* Hero Section - Soft, Elegant */}
@@ -35,20 +43,27 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-end">
             <div className="max-w-lg">
               <h1 className="text-4xl md:text-5xl font-serif font-medium text-neutral-800 leading-tight mb-6">
-                Trusted Immigration Guidance<br />
-                <span className="text-primary">with Compassion and Integrity</span>
+                {t('heroTitle')}<br />
+                <span className="text-primary">{t('heroTitleHighlight')}</span>
               </h1>
-              
-              <p className="text-lg text-neutral-600 leading-relaxed mb-8">
-                Experienced support to navigate your path to a new beginning.
+
+              <p className="text-lg text-neutral-600 leading-relaxed mb-4">
+                {t('heroDescription')}
               </p>
-              
-              <Link 
-                href="/consultation" 
-                className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-600 text-white px-8 py-4 rounded-full font-medium transition-all shadow-md hover:shadow-lg"
-              >
-                Schedule a Consultation
-              </Link>
+
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-primary bg-primary-50 border border-primary-100 rounded-full px-4 py-1.5 mb-8">
+                <Languages className="w-4 h-4" />
+                {t('spanishNote')}
+              </p>
+
+              <div>
+                <Link
+                  href="/consultation"
+                  className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-600 text-white px-8 py-4 rounded-full font-medium transition-all shadow-md hover:shadow-lg"
+                >
+                  {t('scheduleConsultation')}
+                </Link>
+              </div>
             </div>
 
             {/* Hero Image */}
@@ -56,7 +71,7 @@ export default function Home() {
               <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl">
                 <Image
                   src="/images/blancacorrea.png"
-                  alt="Blanca Correa, Immigration Attorney"
+                  alt={t('heroImageAlt')}
                   width={500}
                   height={420}
                   className="object-cover object-[50%_14%] h-[min(420px,55vh)]"
@@ -79,7 +94,7 @@ export default function Home() {
                 <div className="relative rounded-2xl overflow-hidden shadow-lg">
                   <Image
                     src="/images/attorney-law-office.png"
-                    alt="Blanca Correa, Immigration Attorney"
+                    alt={t('founderImageAlt')}
                     width={350}
                     height={420}
                     className="object-cover"
@@ -87,22 +102,22 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            
+
             <div>
-              <SectionDivider title="Meet the Founder" className="justify-start mb-6" />
+              <SectionDivider title={t('founderTitle')} className="justify-start mb-6" />
               <h2 className="text-2xl md:text-3xl font-serif font-medium text-neutral-800 mb-2">
-                Blanca Correa, Esq.
+                {t('founderName')}
               </h2>
-              <p className="text-primary font-medium mb-4">Dedicated Immigration Attorney</p>
+              <p className="text-primary font-medium mb-4">{t('founderRole')}</p>
               <p className="text-neutral-600 leading-relaxed mb-6">
-                Over 15 Years of Experience Helping Immigrant Families
+                {t('founderExperience')}
               </p>
 
-              <Link 
-                href="/about" 
+              <Link
+                href="/about"
                 className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all"
               >
-                Learn More About Blanca
+                {t('learnMoreBlanca')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -113,7 +128,7 @@ export default function Home() {
       {/* Our Services - Icon Cards */}
       <section className="py-16 bg-neutral-50">
         <div className="container-custom">
-          <SectionDivider title="Our Services" className="mb-12" />
+          <SectionDivider title={t('servicesTitle')} className="mb-12" />
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {/* Family-Based Immigration */}
@@ -122,7 +137,7 @@ export default function Home() {
                 <Users className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-sm font-medium text-neutral-700">
-                Family-Based Immigration
+                {t('serviceFamily')}
               </h3>
             </Link>
 
@@ -132,7 +147,7 @@ export default function Home() {
                 <FileText className="w-8 h-8 text-secondary-600" />
               </div>
               <h3 className="text-sm font-medium text-neutral-700">
-                Adjustment of Status
+                {t('serviceAdjustment')}
               </h3>
             </Link>
 
@@ -142,7 +157,7 @@ export default function Home() {
                 <Globe className="w-8 h-8 text-accent-600" />
               </div>
               <h3 className="text-sm font-medium text-neutral-700">
-                Consular Processing
+                {t('serviceConsular')}
               </h3>
             </Link>
 
@@ -152,7 +167,7 @@ export default function Home() {
                 <Shield className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-sm font-medium text-neutral-700">
-                VAWA & Humanitarian Relief
+                {t('serviceVawa')}
               </h3>
             </Link>
           </div>
@@ -162,35 +177,35 @@ export default function Home() {
       {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="container-custom">
-          <SectionDivider title="Why Choose Us?" className="mb-12" />
+          <SectionDivider title={t('whyTitle')} className="mb-12" />
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
             <div className="text-center">
               <div className="w-16 h-16 bg-secondary-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <Scale className="w-8 h-8 text-secondary-600" />
               </div>
-              <h3 className="text-sm font-medium text-neutral-700">Licensed & Accredited</h3>
+              <h3 className="text-sm font-medium text-neutral-700">{t('whyLicensed')}</h3>
             </div>
 
             <div className="text-center">
               <div className="w-16 h-16 bg-primary-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="text-sm font-medium text-neutral-700">Confidential & Caring</h3>
+              <h3 className="text-sm font-medium text-neutral-700">{t('whyConfidential')}</h3>
             </div>
 
             <div className="text-center">
               <div className="w-16 h-16 bg-accent-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <MessageCircle className="w-8 h-8 text-accent-600" />
               </div>
-              <h3 className="text-sm font-medium text-neutral-700">Bilingual Support</h3>
+              <h3 className="text-sm font-medium text-neutral-700">{t('whyBilingual')}</h3>
             </div>
 
             <div className="text-center">
               <div className="w-16 h-16 bg-secondary-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <FileText className="w-8 h-8 text-secondary-600" />
               </div>
-              <h3 className="text-sm font-medium text-neutral-700">Detail-Oriented Guidance</h3>
+              <h3 className="text-sm font-medium text-neutral-700">{t('whyDetail')}</h3>
             </div>
           </div>
         </div>
@@ -199,7 +214,7 @@ export default function Home() {
       {/* What to Expect - Process Steps */}
       <section className="py-16 bg-neutral-50">
         <div className="container-custom">
-          <SectionDivider title="What to Expect" className="mb-12" />
+          <SectionDivider title={t('expectTitle')} className="mb-12" />
 
           <div className="max-w-4xl mx-auto">
             <div className="grid md:grid-cols-3 gap-8">
@@ -209,9 +224,9 @@ export default function Home() {
                     <span className="text-xl font-serif font-semibold text-primary">1</span>
                   </div>
                 </div>
-                <h3 className="font-serif font-medium text-neutral-800 mb-2">Initial Consultation</h3>
+                <h3 className="font-serif font-medium text-neutral-800 mb-2">{t('step1Title')}</h3>
                 <p className="text-sm text-neutral-600">
-                  Take our easy assessment to understand the initial steps for your case.
+                  {t('step1Text')}
                 </p>
               </div>
 
@@ -221,9 +236,9 @@ export default function Home() {
                     <span className="text-xl font-serif font-semibold text-primary">2</span>
                   </div>
                 </div>
-                <h3 className="font-serif font-medium text-neutral-800 mb-2">Case Preparation</h3>
+                <h3 className="font-serif font-medium text-neutral-800 mb-2">{t('step2Title')}</h3>
                 <p className="text-sm text-neutral-600">
-                  Select your priorities and concentration for your case review to continue.
+                  {t('step2Text')}
                 </p>
               </div>
 
@@ -233,9 +248,9 @@ export default function Home() {
                     <span className="text-xl font-serif font-semibold text-primary">3</span>
                   </div>
                 </div>
-                <h3 className="font-serif font-medium text-neutral-800 mb-2">Guidance & Support</h3>
+                <h3 className="font-serif font-medium text-neutral-800 mb-2">{t('step3Title')}</h3>
                 <p className="text-sm text-neutral-600">
-                  Seek a flow for your interests and case to ensure the best for your pathway.
+                  {t('step3Text')}
                 </p>
               </div>
             </div>
@@ -248,16 +263,16 @@ export default function Home() {
         <div className="container-custom">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-serif font-medium text-neutral-800 mb-4">
-              Ready to Begin Your Immigration Journey?
+              {t('ctaTitle')}
             </h2>
             <p className="text-neutral-600 mb-8">
-              Contact us today to find out how we can assist you.
+              {t('ctaDescription')}
             </p>
-            <Link 
-              href="/consultation" 
+            <Link
+              href="/consultation"
               className="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full font-medium transition-all"
             >
-              — Get in Touch —
+              {t('ctaButton')}
             </Link>
           </div>
         </div>
@@ -268,13 +283,13 @@ export default function Home() {
         <div className="container-custom">
           <div className="flex flex-wrap justify-center items-center gap-8 text-xs text-neutral-500">
             <div className="flex items-center gap-2">
-              <span>Member of</span>
+              <span>{t('trustMember')}</span>
               <span className="font-semibold">AILA</span>
             </div>
-            <div>Licensed & Insured</div>
+            <div>{t('trustLicensed')}</div>
             <div className="flex gap-4">
-              <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
-              <Link href="/disclaimer" className="hover:text-primary transition-colors">Disclaimer</Link>
+              <Link href="/privacy" className="hover:text-primary transition-colors">{t('trustPrivacy')}</Link>
+              <Link href="/disclaimer" className="hover:text-primary transition-colors">{t('trustDisclaimer')}</Link>
             </div>
           </div>
         </div>

@@ -1,89 +1,79 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
 import { ArrowRight, Heart, Users, Scale, Shield, FileText, Globe } from 'lucide-react';
 
-export const metadata = {
-  title: 'Immigration Pathways - The Correa-Pilgram Firm, PLLC',
-  description: 'Explore your immigration options. Family-based immigration, employment visas, citizenship, and humanitarian relief services in North Carolina.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pathways' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function PathwaysPage() {
+export default function PathwaysPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('pathways');
+
   const pathways = [
     {
       icon: Heart,
-      title: 'Family-Based Immigration',
-      description: 'Reunite with your loved ones through family sponsorship. We handle spouse, parent, child, and sibling petitions with care and precision.',
-      features: [
-        'Immediate relative petitions',
-        'Family preference categories',
-        'Fiancé(e) visas (K-1)',
-        'Adjustment of status',
-      ],
+      title: t('p1Title'),
+      description: t('p1Desc'),
+      features: [t('p1F1'), t('p1F2'), t('p1F3'), t('p1F4')],
       link: '/pathways/family',
       color: 'primary',
     },
     {
       icon: Users,
-      title: 'Employment-Based Immigration',
-      description: 'Navigate work visa options and employment-based green cards for professionals, skilled workers, and investors.',
-      features: [
-        'H-1B specialty occupation visas',
-        'L-1 intracompany transfers',
-        'Employment-based green cards',
-        'Labor certification (PERM)',
-      ],
+      title: t('p2Title'),
+      description: t('p2Desc'),
+      features: [t('p2F1'), t('p2F2'), t('p2F3'), t('p2F4')],
       link: '/pathways/employment',
       color: 'secondary',
     },
     {
       icon: Scale,
-      title: 'Citizenship & Naturalization',
-      description: 'Achieve your dream of becoming a U.S. citizen. We guide you through the naturalization process from start to finish.',
-      features: [
-        'N-400 applications',
-        'Citizenship eligibility assessment',
-        'Interview preparation',
-        'Derivative citizenship',
-      ],
+      title: t('p3Title'),
+      description: t('p3Desc'),
+      features: [t('p3F1'), t('p3F2'), t('p3F3'), t('p3F4')],
       link: '/pathways/citizenship',
       color: 'accent',
     },
     {
       icon: Shield,
-      title: 'Humanitarian Relief',
-      description: 'Seek protection and safety through asylum, VAWA, and other humanitarian immigration options.',
-      features: [
-        'Asylum applications',
-        'VAWA self-petitions',
-        'U visas for crime victims',
-        'T visas for trafficking survivors',
-      ],
+      title: t('p4Title'),
+      description: t('p4Desc'),
+      features: [t('p4F1'), t('p4F2'), t('p4F3'), t('p4F4')],
       link: '/services',
       color: 'secondary',
     },
     {
       icon: FileText,
-      title: 'Adjustment of Status',
-      description: 'Apply for a green card while remaining in the United States. We ensure your application is complete and accurate.',
-      features: [
-        'Form I-485 preparation',
-        'Supporting documentation',
-        'Interview preparation',
-        'Work authorization (EAD)',
-      ],
+      title: t('p5Title'),
+      description: t('p5Desc'),
+      features: [t('p5F1'), t('p5F2'), t('p5F3'), t('p5F4')],
       link: '/services',
       color: 'primary',
     },
     {
       icon: Globe,
-      title: 'Consular Processing',
-      description: 'Obtain your immigrant visa through a U.S. embassy or consulate abroad with our comprehensive support.',
-      features: [
-        'DS-260 preparation',
-        'Document collection',
-        'Interview guidance',
-        'Visa issuance support',
-      ],
+      title: t('p6Title'),
+      description: t('p6Desc'),
+      features: [t('p6F1'), t('p6F2'), t('p6F3'), t('p6F4')],
       link: '/services',
       color: 'accent',
     },
@@ -97,24 +87,23 @@ export default function PathwaysPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
               <p className="text-sm font-medium text-primary uppercase tracking-wider mb-3">
-                Immigration Pathways
+                {t('heroBadge')}
               </p>
               <h1 className="text-4xl md:text-5xl font-serif font-semibold text-neutral-800 leading-tight mb-6">
-                Find Your Path to the United States
+                {t('heroTitle')}
               </h1>
               <p className="text-lg text-neutral-600 leading-relaxed mb-8">
-                Every immigration journey is unique. We help you understand your options 
-                and guide you through the process with clarity and care.
+                {t('heroText')}
               </p>
               <Link href="/consultation" className="btn-primary inline-flex items-center gap-2">
-                Schedule a Consultation
+                {t('heroButton')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
             <div className="relative hidden lg:block">
               <Image
                 src="/images/family-multigenerational-home.png"
-                alt="Hopeful multigenerational family at home"
+                alt={t('heroImageAlt')}
                 width={500}
                 height={400}
                 className="rounded-2xl shadow-lg object-cover"
@@ -130,11 +119,10 @@ export default function PathwaysPage() {
         <div className="container-custom">
           <div className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-serif font-semibold text-neutral-800 mb-4">
-              Explore Your Options
+              {t('optionsTitle')}
             </h2>
             <p className="text-neutral-600">
-              Select a pathway below to learn more about your immigration options 
-              and how we can assist you.
+              {t('optionsText')}
             </p>
           </div>
 
@@ -160,11 +148,11 @@ export default function PathwaysPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link 
+                  <Link
                     href={pathway.link}
                     className={`inline-flex items-center gap-2 text-${pathway.color} font-medium text-sm hover:gap-3 transition-all`}
                   >
-                    Learn More
+                    {t('learnMore')}
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -179,19 +167,18 @@ export default function PathwaysPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-serif font-semibold text-neutral-800 mb-4">
-              Not Sure Which Pathway is Right for You?
+              {t('ctaTitle')}
             </h2>
             <p className="text-neutral-600 mb-8">
-              Take our free assessment to help identify your immigration options, 
-              or schedule a consultation to discuss your specific situation.
+              {t('ctaText')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/assessment" className="btn-primary inline-flex items-center justify-center gap-2">
-                Take Free Assessment
+                {t('ctaButton1')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link href="/consultation" className="btn-outline inline-flex items-center justify-center gap-2">
-                Schedule Consultation
+                {t('ctaButton2')}
               </Link>
             </div>
           </div>
@@ -204,15 +191,15 @@ export default function PathwaysPage() {
           <div className="flex flex-wrap justify-center gap-8 text-sm text-neutral-600">
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4 text-primary" />
-              <span>Licensed Immigration Attorney</span>
+              <span>{t('trustLicensed')}</span>
             </div>
             <div className="flex items-center gap-2">
               <Globe className="w-4 h-4 text-primary" />
-              <span>Bilingual Services</span>
+              <span>{t('trustBilingual')}</span>
             </div>
             <div className="flex items-center gap-2">
               <Heart className="w-4 h-4 text-primary" />
-              <span>Compassionate Guidance</span>
+              <span>{t('trustCompassion')}</span>
             </div>
           </div>
         </div>

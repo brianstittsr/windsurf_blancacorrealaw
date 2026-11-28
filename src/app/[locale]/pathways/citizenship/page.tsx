@@ -1,186 +1,118 @@
-import Link from 'next/link';
-import { Flag, ArrowRight, CheckCircle, Clock, FileText, BookOpen, AlertCircle, Award } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
+import { Flag, ArrowRight, CheckCircle, Clock, FileText, BookOpen, AlertCircle, Award, Briefcase, Users, Shield, Heart } from 'lucide-react';
 
-export const metadata = {
-  title: 'Citizenship & Naturalization - The Correa-Pilgram Firm, PLLC',
-  description: 'Achieve your dream of U.S. citizenship. Expert guidance on naturalization, citizenship tests, and the path to becoming an American citizen in North Carolina.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pathwayCitizenship' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function CitizenshipPage() {
+export default function CitizenshipPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('pathwayCitizenship');
+
   const eligibilityPaths = [
     {
-      title: '5-Year Rule',
-      description: 'Most common path for permanent residents',
+      title: t('e1Title'),
+      description: t('e1Desc'),
       icon: Clock,
-      requirements: [
-        'Permanent resident for at least 5 years',
-        'Physically present in U.S. for at least 30 months',
-        'Continuous residence in the U.S.',
-        'Good moral character',
-        'English and civics knowledge',
-      ],
+      requirements: [t('e1R1'), t('e1R2'), t('e1R3'), t('e1R4'), t('e1R5')],
     },
     {
-      title: '3-Year Rule (Spouse of U.S. Citizen)',
-      description: 'Faster path for spouses of citizens',
+      title: t('e2Title'),
+      description: t('e2Desc'),
       icon: CheckCircle,
-      requirements: [
-        'Married to U.S. citizen for at least 3 years',
-        'Permanent resident for at least 3 years',
-        'Living with citizen spouse',
-        'Spouse has been citizen for 3 years',
-        'Good moral character',
-      ],
+      requirements: [t('e2R1'), t('e2R2'), t('e2R3'), t('e2R4'), t('e2R5')],
     },
     {
-      title: 'Military Service',
-      description: 'Special provisions for service members',
+      title: t('e3Title'),
+      description: t('e3Desc'),
       icon: Award,
-      requirements: [
-        'Honorable service in U.S. Armed Forces',
-        'May apply during service or within 6 months of discharge',
-        'Reduced or waived residence requirements',
-        'Good moral character',
-        'English and civics knowledge',
-      ],
+      requirements: [t('e3R1'), t('e3R2'), t('e3R3'), t('e3R4'), t('e3R5')],
     },
   ];
 
   const processSteps = [
     {
       step: 1,
-      title: 'Determine Eligibility',
-      description: 'Confirm you meet all requirements for naturalization based on your circumstances.',
-      duration: '1-2 weeks',
-      details: [
-        'Calculate continuous residence',
-        'Review travel history',
-        'Assess good moral character',
-        'Verify English proficiency',
-      ],
+      title: t('step1Title'),
+      description: t('step1Desc'),
+      duration: t('step1Dur'),
+      details: [t('step1D1'), t('step1D2'), t('step1D3'), t('step1D4')],
     },
     {
       step: 2,
-      title: 'Prepare Application',
-      description: 'Complete Form N-400 and gather all required supporting documentation.',
-      duration: '2-4 weeks',
-      details: [
-        'Complete N-400 application',
-        'Gather supporting documents',
-        'Prepare for potential issues',
-        'Review application thoroughly',
-      ],
+      title: t('step2Title'),
+      description: t('step2Desc'),
+      duration: t('step2Dur'),
+      details: [t('step2D1'), t('step2D2'), t('step2D3'), t('step2D4')],
     },
     {
       step: 3,
-      title: 'Submit Application',
-      description: 'File Form N-400 with USCIS along with required fees and documentation.',
-      duration: '1 week',
-      details: [
-        'Submit application package',
-        'Pay filing fees',
-        'Receive receipt notice',
-        'Track case status',
-      ],
+      title: t('step3Title'),
+      description: t('step3Desc'),
+      duration: t('step3Dur'),
+      details: [t('step3D1'), t('step3D2'), t('step3D3'), t('step3D4')],
     },
     {
       step: 4,
-      title: 'Biometrics Appointment',
-      description: 'Attend appointment for fingerprinting and background check.',
-      duration: '1-3 months wait',
-      details: [
-        'Receive biometrics notice',
-        'Attend appointment',
-        'Background check conducted',
-        'FBI clearance obtained',
-      ],
+      title: t('step4Title'),
+      description: t('step4Desc'),
+      duration: t('step4Dur'),
+      details: [t('step4D1'), t('step4D2'), t('step4D3'), t('step4D4')],
     },
     {
       step: 5,
-      title: 'Citizenship Interview',
-      description: 'Complete English and civics test and answer questions about your application.',
-      duration: '8-18 months wait',
-      details: [
-        'Receive interview notice',
-        'Study for civics test',
-        'Prepare for English test',
-        'Review application details',
-      ],
+      title: t('step5Title'),
+      description: t('step5Desc'),
+      duration: t('step5Dur'),
+      details: [t('step5D1'), t('step5D2'), t('step5D3'), t('step5D4')],
     },
     {
       step: 6,
-      title: 'Oath Ceremony',
-      description: 'Take the Oath of Allegiance and receive your Certificate of Naturalization.',
-      duration: '1-6 months',
-      details: [
-        'Receive oath ceremony notice',
-        'Attend ceremony',
-        'Take Oath of Allegiance',
-        'Receive citizenship certificate',
-      ],
+      title: t('step6Title'),
+      description: t('step6Desc'),
+      duration: t('step6Dur'),
+      details: [t('step6D1'), t('step6D2'), t('step6D3'), t('step6D4')],
     },
   ];
 
   const testPreparation = [
     {
-      test: 'English Test',
-      components: [
-        'Speaking: Ability to speak and understand English',
-        'Reading: Read one out of three sentences correctly',
-        'Writing: Write one out of three sentences correctly',
-      ],
-      tips: [
-        'Practice with USCIS vocabulary lists',
-        'Take practice tests online',
-        'Consider ESL classes if needed',
-      ],
+      test: t('test1Title'),
+      components: [t('test1C1'), t('test1C2'), t('test1C3')],
+      tips: [t('test1T1'), t('test1T2'), t('test1T3')],
     },
     {
-      test: 'Civics Test',
-      components: [
-        '100 possible questions about U.S. history and government',
-        'Must answer 6 out of 10 questions correctly',
-        'Questions asked orally during interview',
-      ],
-      tips: [
-        'Study official USCIS 100 questions',
-        'Use flashcards and practice apps',
-        'Understand concepts, not just memorize',
-      ],
+      test: t('test2Title'),
+      components: [t('test2C1'), t('test2C2'), t('test2C3')],
+      tips: [t('test2T1'), t('test2T2'), t('test2T3')],
     },
   ];
 
   const benefits = [
-    {
-      title: 'Voting Rights',
-      description: 'Participate in federal, state, and local elections',
-      icon: CheckCircle,
-    },
-    {
-      title: 'U.S. Passport',
-      description: 'Travel freely with one of the world\'s most powerful passports',
-      icon: Flag,
-    },
-    {
-      title: 'Federal Jobs',
-      description: 'Access to federal employment opportunities',
-      icon: Briefcase,
-    },
-    {
-      title: 'Family Sponsorship',
-      description: 'Sponsor family members with shorter wait times',
-      icon: Users,
-    },
-    {
-      title: 'No Deportation Risk',
-      description: 'Cannot be deported (with rare exceptions)',
-      icon: Shield,
-    },
-    {
-      title: 'Citizenship for Children',
-      description: 'Automatic citizenship for children born abroad',
-      icon: Heart,
-    },
+    { title: t('b1Title'), description: t('b1Desc'), icon: CheckCircle },
+    { title: t('b2Title'), description: t('b2Desc'), icon: Flag },
+    { title: t('b3Title'), description: t('b3Desc'), icon: Briefcase },
+    { title: t('b4Title'), description: t('b4Desc'), icon: Users },
+    { title: t('b5Title'), description: t('b5Desc'), icon: Shield },
+    { title: t('b6Title'), description: t('b6Desc'), icon: Heart },
   ];
 
   return (
@@ -193,54 +125,53 @@ export default function CitizenshipPage() {
               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-soft mb-6">
                 <Flag className="w-4 h-4 text-accent-700" />
                 <span className="text-sm font-medium text-neutral-700">
-                  Citizenship & Naturalization
+                  {t('heroBadge')}
                 </span>
               </div>
-              
+
               <h1 className="text-display font-bold text-neutral-900 mb-6">
-                Become a U.S. Citizen
+                {t('heroTitle')}
               </h1>
-              
+
               <p className="text-body text-neutral-700 mb-8">
-                Achieving U.S. citizenship is a significant milestone. We guide you through every 
-                step of the naturalization process, from eligibility assessment to oath ceremony.
+                {t('heroText')}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/consultation" className="btn-primary inline-flex items-center justify-center gap-2">
-                  Schedule Consultation
+                  {t('heroButton1')}
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link href="/assessment" className="btn-outline inline-flex items-center justify-center gap-2">
-                  Check Eligibility
+                  {t('heroButton2')}
                 </Link>
               </div>
             </div>
 
             <div className="bg-white rounded-pathway shadow-card p-8">
               <h3 className="text-xl font-bold text-neutral-900 mb-4">
-                Quick Facts
+                {t('quickFacts')}
               </h3>
               <div className="space-y-4">
                 <div className="flex gap-3">
                   <Clock className="w-5 h-5 text-accent-700 flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Processing Time</p>
-                    <p className="text-sm text-neutral-600">10-24 months total</p>
+                    <p className="font-semibold text-neutral-900">{t('fact1Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact1Text')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <FileText className="w-5 h-5 text-accent-700 flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Main Form</p>
-                    <p className="text-sm text-neutral-600">Form N-400 (Application for Naturalization)</p>
+                    <p className="font-semibold text-neutral-900">{t('fact2Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact2Text')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <BookOpen className="w-5 h-5 text-accent-700 flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Tests Required</p>
-                    <p className="text-sm text-neutral-600">English and U.S. Civics (with exceptions)</p>
+                    <p className="font-semibold text-neutral-900">{t('fact3Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact3Text')}</p>
                   </div>
                 </div>
               </div>
@@ -254,10 +185,10 @@ export default function CitizenshipPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Paths to Citizenship
+              {t('pathsTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Different eligibility requirements apply based on your circumstances.
+              {t('pathsText')}
             </p>
           </div>
 
@@ -269,12 +200,12 @@ export default function CitizenshipPage() {
                   <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
                     <Icon className="w-6 h-6 text-accent-700" />
                   </div>
-                  
+
                   <h3 className="text-h3 font-bold text-neutral-900 mb-2">
                     {path.title}
                   </h3>
                   <p className="text-sm text-neutral-600 mb-6">{path.description}</p>
-                  
+
                   <ul className="space-y-3">
                     {path.requirements.map((req) => (
                       <li key={req} className="flex items-start gap-2 text-neutral-700">
@@ -295,16 +226,16 @@ export default function CitizenshipPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              The Naturalization Process
+              {t('processTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              From application to oath ceremony, here's what to expect on your journey to citizenship.
+              {t('processText')}
             </p>
           </div>
 
           <div className="max-w-5xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8">
-              {processSteps.map((step, index) => (
+              {processSteps.map((step) => (
                 <div key={step.step} className="bg-white rounded-pathway p-6 shadow-soft">
                   <div className="flex items-start gap-4 mb-4">
                     <div className="w-10 h-10 bg-accent-600 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
@@ -319,9 +250,9 @@ export default function CitizenshipPage() {
                       </span>
                     </div>
                   </div>
-                  
+
                   <p className="text-neutral-700 mb-4">{step.description}</p>
-                  
+
                   <ul className="space-y-2">
                     {step.details.map((detail) => (
                       <li key={detail} className="flex items-start gap-2 text-sm text-neutral-600">
@@ -342,10 +273,10 @@ export default function CitizenshipPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Test Preparation
+              {t('testTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              We help you prepare for both the English and civics tests required for naturalization.
+              {t('testText')}
             </p>
           </div>
 
@@ -358,9 +289,9 @@ export default function CitizenshipPage() {
                     {test.test}
                   </h3>
                 </div>
-                
+
                 <div className="mb-6">
-                  <p className="font-semibold text-neutral-900 mb-3">Components:</p>
+                  <p className="font-semibold text-neutral-900 mb-3">{t('componentsLabel')}</p>
                   <ul className="space-y-2">
                     {test.components.map((component) => (
                       <li key={component} className="flex items-start gap-2 text-neutral-700">
@@ -370,9 +301,9 @@ export default function CitizenshipPage() {
                     ))}
                   </ul>
                 </div>
-                
+
                 <div>
-                  <p className="font-semibold text-neutral-900 mb-3">Preparation Tips:</p>
+                  <p className="font-semibold text-neutral-900 mb-3">{t('tipsLabel')}</p>
                   <ul className="space-y-2">
                     {test.tips.map((tip) => (
                       <li key={tip} className="flex items-start gap-2 text-neutral-700">
@@ -388,13 +319,12 @@ export default function CitizenshipPage() {
 
           <div className="mt-12 text-center">
             <div className="bg-neutral-50 rounded-lg p-6 max-w-2xl mx-auto">
-              <h4 className="font-bold text-neutral-900 mb-3">Test Exemptions & Accommodations</h4>
+              <h4 className="font-bold text-neutral-900 mb-3">{t('exemptTitle')}</h4>
               <p className="text-neutral-700 text-sm mb-4">
-                Some applicants may qualify for exemptions from the English test or accommodations 
-                based on age, time as permanent resident, or medical conditions.
+                {t('exemptText')}
               </p>
               <Link href="/consultation" className="text-accent-700 font-semibold hover:text-accent-800 inline-flex items-center gap-2">
-                Learn if you qualify
+                {t('exemptLink')}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -407,10 +337,10 @@ export default function CitizenshipPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Benefits of U.S. Citizenship
+              {t('benefitsTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Citizenship provides rights and privileges that permanent residence does not offer.
+              {t('benefitsText')}
             </p>
           </div>
 
@@ -440,21 +370,18 @@ export default function CitizenshipPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h1 font-bold text-neutral-900 mb-8 text-center">
-              Common Issues & How We Help
+              {t('issuesTitle')}
             </h2>
-            
+
             <div className="space-y-6">
               <div className="bg-neutral-50 rounded-lg p-6 border-l-4 border-accent-600">
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-accent-700 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Travel History Concerns</h3>
-                    <p className="text-neutral-700 mb-2">
-                      Extended trips abroad can break continuous residence or raise questions about U.S. ties.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('i1Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('i1Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We analyze your travel history, calculate continuous 
-                      residence, and prepare explanations for any extended absences.
+                      <strong>{t('ourSolution')}</strong> {t('i1Sol')}
                     </p>
                   </div>
                 </div>
@@ -464,13 +391,10 @@ export default function CitizenshipPage() {
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Criminal History</h3>
-                    <p className="text-neutral-700 mb-2">
-                      Certain criminal convictions can affect good moral character and citizenship eligibility.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('i2Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('i2Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We review your criminal history, determine impact on 
-                      eligibility, and develop strategies to address concerns.
+                      <strong>{t('ourSolution')}</strong> {t('i2Sol')}
                     </p>
                   </div>
                 </div>
@@ -480,13 +404,10 @@ export default function CitizenshipPage() {
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Tax Compliance</h3>
-                    <p className="text-neutral-700 mb-2">
-                      USCIS reviews tax filing history as part of the good moral character assessment.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('i3Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('i3Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We help ensure your tax records are in order and 
-                      address any filing issues before applying.
+                      <strong>{t('ourSolution')}</strong> {t('i3Sol')}
                     </p>
                   </div>
                 </div>
@@ -500,25 +421,24 @@ export default function CitizenshipPage() {
       <section className="py-20 bg-gradient-to-br from-accent-600 to-accent-700">
         <div className="container-custom text-center">
           <h2 className="text-h1 font-bold text-white mb-6">
-            Ready to Become a U.S. Citizen?
+            {t('ctaTitle')}
           </h2>
           <p className="text-xl text-accent-50 mb-8 max-w-2xl mx-auto">
-            Let us guide you through the naturalization process. Schedule a consultation 
-            to assess your eligibility and begin your journey to citizenship.
+            {t('ctaText')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/consultation" 
+            <Link
+              href="/consultation"
               className="bg-white text-accent-700 px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-accent-50 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Schedule Consultation
+              {t('ctaButton1')}
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-white/10 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Contact Us
+              {t('ctaButton2')}
             </Link>
           </div>
         </div>
@@ -526,6 +446,3 @@ export default function CitizenshipPage() {
     </main>
   );
 }
-
-// Import missing icons
-import { Briefcase, Users, Shield, Heart } from 'lucide-react';

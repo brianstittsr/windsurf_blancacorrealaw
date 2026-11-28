@@ -1,13 +1,33 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
 import { Scale, Heart, Users, Award, BookOpen, Globe } from 'lucide-react';
 
-export const metadata = {
-  title: 'About Us - The Correa-Pilgram Firm, PLLC',
-  description: 'Learn about Blanca Correa and our commitment to providing compassionate, expert immigration legal services in North Carolina.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'about' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function AboutPage() {
+export default function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('about');
+
   return (
     <main className="min-h-screen">
       {/* Hero Section with Image */}
@@ -16,18 +36,16 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
               <h1 className="text-display font-serif font-bold text-neutral-900 mb-6">
-                About The Correa-Pilgram Firm, PLLC
+                {t('heroTitle')}
               </h1>
               <p className="text-body text-neutral-700">
-                We believe that every immigration journey deserves personalized attention, 
-                cultural understanding, and unwavering advocacy. Our mission is to be your 
-                bridge to immigration success in North Carolina.
+                {t('heroText')}
               </p>
             </div>
             <div className="relative hidden lg:block">
               <Image
                 src="/images/courthouse.jpg"
-                alt="American Courthouse - Symbol of Justice"
+                alt={t('heroImageAlt')}
                 width={600}
                 height={400}
                 className="rounded-2xl shadow-xl object-cover"
@@ -47,7 +65,7 @@ export default function AboutPage() {
               <div className="relative">
                 <Image
                   src="/images/attorney-supporting-client.png"
-                  alt="Attorney supporting a client during consultation"
+                  alt={t('bioImageAlt')}
                   width={500}
                   height={625}
                   className="rounded-2xl shadow-xl object-cover"
@@ -59,27 +77,12 @@ export default function AboutPage() {
             {/* Bio Content */}
             <div className="order-1 lg:order-2">
               <h2 className="text-h1 font-bold text-neutral-900 mb-6">
-                Meet Blanca Correa
+                {t('bioTitle')}
               </h2>
               <div className="space-y-4 text-neutral-700">
-                <p>
-                  Blanca Correa is a dedicated immigration attorney serving clients throughout 
-                  North Carolina. With a deep understanding of both the legal complexities and 
-                  the emotional journey of immigration, she provides compassionate, expert 
-                  guidance to individuals and families navigating the U.S. immigration system.
-                </p>
-                <p>
-                  As a bilingual attorney fluent in English and Spanish, Blanca ensures that 
-                  language is never a barrier to accessing quality legal representation. Her 
-                  practice is built on the belief that every client deserves to be heard, 
-                  understood, and empowered throughout their immigration journey.
-                </p>
-                <p>
-                  Blanca specializes in family-based immigration, employment visas, citizenship 
-                  and naturalization, and humanitarian relief. She is committed to staying 
-                  current with the ever-changing landscape of immigration law to provide her 
-                  clients with the most effective legal strategies.
-                </p>
+                <p>{t('bioP1')}</p>
+                <p>{t('bioP2')}</p>
+                <p>{t('bioP3')}</p>
               </div>
 
               {/* Credentials */}
@@ -87,22 +90,22 @@ export default function AboutPage() {
                 <div className="flex items-start gap-3">
                   <Award className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Licensed Attorney</p>
-                    <p className="text-sm text-neutral-600">North Carolina State Bar</p>
+                    <p className="font-semibold text-neutral-900">{t('cred1Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('cred1Text')}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <BookOpen className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Education</p>
-                    <p className="text-sm text-neutral-600">Juris Doctor (J.D.) - [Law School Name]</p>
+                    <p className="font-semibold text-neutral-900">{t('cred2Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('cred2Text')}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Users className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Professional Memberships</p>
-                    <p className="text-sm text-neutral-600">American Immigration Lawyers Association (AILA)</p>
+                    <p className="font-semibold text-neutral-900">{t('cred3Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('cred3Text')}</p>
                   </div>
                 </div>
               </div>
@@ -116,10 +119,10 @@ export default function AboutPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Our Values
+              {t('valuesTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              These principles guide every decision we make and every client relationship we build.
+              {t('valuesText')}
             </p>
           </div>
 
@@ -130,12 +133,9 @@ export default function AboutPage() {
                 <Heart className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                Compassion
+                {t('value1Title')}
               </h3>
-              <p className="text-neutral-700">
-                We understand that immigration is more than paperwork—it's about families, 
-                dreams, and futures. We treat every client with empathy and respect.
-              </p>
+              <p className="text-neutral-700">{t('value1Text')}</p>
             </div>
 
             {/* Excellence */}
@@ -144,12 +144,9 @@ export default function AboutPage() {
                 <Award className="w-6 h-6 text-secondary" />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                Excellence
+                {t('value2Title')}
               </h3>
-              <p className="text-neutral-700">
-                We maintain the highest standards of legal practice, staying current with 
-                immigration law changes and pursuing the best outcomes for our clients.
-              </p>
+              <p className="text-neutral-700">{t('value2Text')}</p>
             </div>
 
             {/* Accessibility */}
@@ -158,12 +155,9 @@ export default function AboutPage() {
                 <Globe className="w-6 h-6 text-accent-700" />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                Accessibility
+                {t('value3Title')}
               </h3>
-              <p className="text-neutral-700">
-                True bilingual service means more than translation—it means cultural 
-                understanding and communication that makes you feel heard and supported.
-              </p>
+              <p className="text-neutral-700">{t('value3Text')}</p>
             </div>
 
             {/* Integrity */}
@@ -172,12 +166,9 @@ export default function AboutPage() {
                 <Scale className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                Integrity
+                {t('value4Title')}
               </h3>
-              <p className="text-neutral-700">
-                We provide honest assessments, transparent pricing, and ethical representation. 
-                Your trust is our most valuable asset.
-              </p>
+              <p className="text-neutral-700">{t('value4Text')}</p>
             </div>
 
             {/* Partnership */}
@@ -186,12 +177,9 @@ export default function AboutPage() {
                 <Users className="w-6 h-6 text-secondary" />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                Partnership
+                {t('value5Title')}
               </h3>
-              <p className="text-neutral-700">
-                We work alongside you throughout your immigration journey, providing guidance, 
-                support, and advocacy every step of the way.
-              </p>
+              <p className="text-neutral-700">{t('value5Text')}</p>
             </div>
 
             {/* Education */}
@@ -200,12 +188,9 @@ export default function AboutPage() {
                 <BookOpen className="w-6 h-6 text-accent-700" />
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                Education
+                {t('value6Title')}
               </h3>
-              <p className="text-neutral-700">
-                We empower clients with knowledge about their options, rights, and the 
-                immigration process, helping you make informed decisions.
-              </p>
+              <p className="text-neutral-700">{t('value6Text')}</p>
             </div>
           </div>
         </div>
@@ -216,9 +201,9 @@ export default function AboutPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h1 font-bold text-neutral-900 mb-8 text-center">
-              Our Approach
+              {t('approachTitle')}
             </h2>
-            
+
             <div className="space-y-8">
               <div className="flex gap-6">
                 <div className="flex-shrink-0">
@@ -228,13 +213,9 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                    Listen & Understand
+                    {t('step1Title')}
                   </h3>
-                  <p className="text-neutral-700">
-                    We begin by truly listening to your story, understanding your goals, and 
-                    assessing your unique situation. Every immigration case is different, and 
-                    we take the time to understand yours.
-                  </p>
+                  <p className="text-neutral-700">{t('step1Text')}</p>
                 </div>
               </div>
 
@@ -246,13 +227,9 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                    Develop Strategy
+                    {t('step2Title')}
                   </h3>
-                  <p className="text-neutral-700">
-                    Based on your circumstances, we develop a comprehensive legal strategy 
-                    tailored to your needs. We explain your options clearly and help you 
-                    understand the best path forward.
-                  </p>
+                  <p className="text-neutral-700">{t('step2Text')}</p>
                 </div>
               </div>
 
@@ -264,13 +241,9 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                    Guide & Support
+                    {t('step3Title')}
                   </h3>
-                  <p className="text-neutral-700">
-                    Throughout the process, we guide you through each step, prepare your 
-                    applications meticulously, and keep you informed. You'll never wonder 
-                    what's happening with your case.
-                  </p>
+                  <p className="text-neutral-700">{t('step3Text')}</p>
                 </div>
               </div>
 
@@ -282,12 +255,9 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                    Advocate & Achieve
+                    {t('step4Title')}
                   </h3>
-                  <p className="text-neutral-700">
-                    We advocate tirelessly on your behalf, representing you with immigration 
-                    authorities and working toward the best possible outcome for your case.
-                  </p>
+                  <p className="text-neutral-700">{t('step4Text')}</p>
                 </div>
               </div>
             </div>
@@ -299,16 +269,16 @@ export default function AboutPage() {
       <section className="py-20 bg-gradient-to-br from-primary to-primary-700">
         <div className="container-custom text-center">
           <h2 className="text-h1 font-bold text-white mb-6">
-            Ready to Work Together?
+            {t('ctaTitle')}
           </h2>
           <p className="text-xl text-primary-50 mb-8 max-w-2xl mx-auto">
-            Schedule a consultation to discuss your immigration needs and learn how we can help.
+            {t('ctaText')}
           </p>
-          <Link 
-            href="/consultation" 
+          <Link
+            href="/consultation"
             className="bg-white text-primary px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-primary-50 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
           >
-            Schedule Consultation
+            {t('ctaButton')}
           </Link>
         </div>
       </section>

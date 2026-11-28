@@ -1,26 +1,39 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft, Calendar, Clock, User, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
-import { notFound } from 'next/navigation';
-
-const blogPosts: Record<string, {
+export interface BlogPostMeta {
   title: string;
   excerpt: string;
-  image: string;
   category: string;
-  author: string;
   date: string;
   readTime: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  image: string;
+  author: string;
   content: string;
-}> = {
-  'understanding-family-based-immigration-2024': {
-    title: 'Understanding Family-Based Immigration in 2024: A Complete Guide',
-    excerpt: 'Family-based immigration remains one of the most common pathways to lawful permanent residence in the United States.',
-    image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80',
-    category: 'Family Immigration',
-    author: 'Blanca Correa, Esq.',
-    date: 'January 15, 2024',
-    readTime: '8 min read',
+  en: BlogPostMeta;
+  es: BlogPostMeta;
+}
+
+export const blogPosts: BlogPost[] = [
+  {
+    slug: "understanding-family-based-immigration-2024",
+    image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&q=80",
+    author: "Blanca Correa, Esq.",
+    en: {
+      title: "Understanding Family-Based Immigration in 2024: A Complete Guide",
+      excerpt: "Family-based immigration remains one of the most common pathways to lawful permanent residence in the United States.",
+      category: "Family Immigration",
+      date: "January 15, 2024",
+      readTime: "8 min read"
+    },
+    es: {
+      title: "Entendiendo la Inmigración Familiar en 2024: Una Guía Completa",
+      excerpt: "La inmigración familiar sigue siendo uno de los caminos más comunes hacia la residencia permanente legal en Estados Unidos. Conozca el proceso, los requisitos y qué esperar.",
+      category: "Inmigración Familiar",
+      date: "15 de enero de 2024",
+      readTime: "8 min de lectura"
+    },
     content: `
 ## What is Family-Based Immigration?
 
@@ -85,14 +98,24 @@ Navigating family-based immigration requires careful attention to detail and tho
 **Contact us today for a consultation to discuss your family's immigration options.**
     `,
   },
-  'steps-to-us-citizenship-naturalization': {
-    title: 'The 10 Steps to U.S. Citizenship Through Naturalization',
-    excerpt: 'Becoming a U.S. citizen is a significant milestone. This comprehensive guide walks you through each step of the naturalization process.',
-    image: 'https://images.unsplash.com/photo-1569974507005-6dc61f97fb5c?w=1200&q=80',
-    category: 'Citizenship',
-    author: 'Blanca Correa, Esq.',
-    date: 'January 10, 2024',
-    readTime: '12 min read',
+  {
+    slug: "steps-to-us-citizenship-naturalization",
+    image: "https://images.unsplash.com/photo-1569974507005-6dc61f97fb5c?w=1200&q=80",
+    author: "Blanca Correa, Esq.",
+    en: {
+      title: "The 10 Steps to U.S. Citizenship Through Naturalization",
+      excerpt: "Becoming a U.S. citizen is a significant milestone. This comprehensive guide walks you through each step of the naturalization process.",
+      category: "Citizenship",
+      date: "January 10, 2024",
+      readTime: "12 min read"
+    },
+    es: {
+      title: "Los 10 Pasos hacia la Ciudadanía Estadounidense por Naturalización",
+      excerpt: "Convertirse en ciudadano estadounidense es un logro importante. Esta guía completa le acompaña en cada paso del proceso de naturalización, desde la elegibilidad hasta la ceremonia de juramento.",
+      category: "Ciudadanía",
+      date: "10 de enero de 2024",
+      readTime: "12 min de lectura"
+    },
     content: `
 ## The Path to U.S. Citizenship
 
@@ -180,14 +203,24 @@ The naturalization process can be complex, especially if you have travel history
 **Schedule a consultation to begin your journey to citizenship.**
     `,
   },
-  'ice-detention-know-your-rights': {
-    title: 'ICE Detention: Know Your Rights and What to Do',
-    excerpt: 'If you or a loved one faces immigration detention, understanding your rights is crucial.',
-    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80',
-    category: 'Immigration Rights',
-    author: 'Blanca Correa, Esq.',
-    date: 'January 5, 2024',
-    readTime: '10 min read',
+  {
+    slug: "ice-detention-know-your-rights",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&q=80",
+    author: "Blanca Correa, Esq.",
+    en: {
+      title: "ICE Detention: Know Your Rights and What to Do",
+      excerpt: "If you or a loved one faces immigration detention, understanding your rights is crucial.",
+      category: "Immigration Rights",
+      date: "January 5, 2024",
+      readTime: "10 min read"
+    },
+    es: {
+      title: "Detención por ICE: Conozca Sus Derechos y Qué Hacer",
+      excerpt: "Si usted o un ser querido enfrenta detención migratoria, entender sus derechos es crucial. Aprenda qué esperar, cómo encontrar ayuda y los pasos a seguir durante este momento difícil.",
+      category: "Derechos de Inmigración",
+      date: "5 de enero de 2024",
+      readTime: "10 min de lectura"
+    },
     content: `
 ## Understanding ICE Detention
 
@@ -285,14 +318,24 @@ Immigration detention is frightening, but you don't have to face it alone. The C
 **If you or a loved one is facing detention, contact us immediately for urgent assistance.**
     `,
   },
-  'green-card-through-marriage': {
-    title: 'How to Get a Green Card Through Marriage: Process & Timeline',
-    excerpt: 'Marriage to a U.S. citizen or permanent resident can provide a path to a green card.',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80',
-    category: 'Family Immigration',
-    author: 'Blanca Correa, Esq.',
-    date: 'December 28, 2023',
-    readTime: '9 min read',
+  {
+    slug: "green-card-through-marriage",
+    image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80",
+    author: "Blanca Correa, Esq.",
+    en: {
+      title: "How to Get a Green Card Through Marriage: Process & Timeline",
+      excerpt: "Marriage to a U.S. citizen or permanent resident can provide a path to a green card.",
+      category: "Family Immigration",
+      date: "December 28, 2023",
+      readTime: "9 min read"
+    },
+    es: {
+      title: "Cómo Obtener la Green Card por Matrimonio: Proceso y Tiempos",
+      excerpt: "El matrimonio con un ciudadano estadounidense o residente permanente puede brindar un camino hacia la green card. Conozca los requisitos, el proceso de entrevista y los tiempos típicos.",
+      category: "Inmigración Familiar",
+      date: "28 de diciembre de 2023",
+      readTime: "9 min de lectura"
+    },
     content: `
 ## Marriage-Based Green Cards
 
@@ -351,14 +394,24 @@ USCIS will look for evidence that your marriage is genuine:
 Marriage-based immigration cases require thorough preparation. Contact The Correa-Pilgram Firm, PLLC for guidance through this important process.
     `,
   },
-  'work-permits-ead-explained': {
-    title: 'Work Permits (EAD) Explained: Who Qualifies and How to Apply',
-    excerpt: 'An Employment Authorization Document allows certain immigrants to work legally in the U.S.',
-    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80',
-    category: 'Employment',
-    author: 'Blanca Correa, Esq.',
-    date: 'December 20, 2023',
-    readTime: '7 min read',
+  {
+    slug: "work-permits-ead-explained",
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80",
+    author: "Blanca Correa, Esq.",
+    en: {
+      title: "Work Permits (EAD) Explained: Who Qualifies and How to Apply",
+      excerpt: "An Employment Authorization Document allows certain immigrants to work legally in the U.S.",
+      category: "Employment",
+      date: "December 20, 2023",
+      readTime: "7 min read"
+    },
+    es: {
+      title: "Permisos de Trabajo (EAD) Explicados: Quién Califica y Cómo Solicitar",
+      excerpt: "Un Documento de Autorización de Empleo permite a ciertos inmigrantes trabajar legalmente en EE. UU. Conozca quién califica, cómo solicitarlo y los tiempos de procesamiento.",
+      category: "Empleo",
+      date: "20 de diciembre de 2023",
+      readTime: "7 min de lectura"
+    },
     content: `
 ## What is an EAD?
 
@@ -409,14 +462,24 @@ If you're renewing your EAD in certain categories, you may receive an automatic 
 Need help with your work permit application? The Correa-Pilgram Firm, PLLC can assist with EAD applications and renewals.
     `,
   },
-  'asylum-process-united-states': {
-    title: 'Seeking Asylum in the United States: A Step-by-Step Guide',
-    excerpt: 'Asylum provides protection for those fleeing persecution.',
-    image: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&q=80',
-    category: 'Humanitarian',
-    author: 'Blanca Correa, Esq.',
-    date: 'December 15, 2023',
-    readTime: '11 min read',
+  {
+    slug: "asylum-process-united-states",
+    image: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=1200&q=80",
+    author: "Blanca Correa, Esq.",
+    en: {
+      title: "Seeking Asylum in the United States: A Step-by-Step Guide",
+      excerpt: "Asylum provides protection for those fleeing persecution.",
+      category: "Humanitarian",
+      date: "December 15, 2023",
+      readTime: "11 min read"
+    },
+    es: {
+      title: "Solicitar Asilo en Estados Unidos: Una Guía Paso a Paso",
+      excerpt: "El asilo brinda protección a quienes huyen de la persecución. Esta guía explica la elegibilidad, el proceso de solicitud y qué esperar en su entrevista de asilo.",
+      category: "Humanitario",
+      date: "15 de diciembre de 2023",
+      readTime: "11 min de lectura"
+    },
     content: `
 ## What is Asylum?
 
@@ -475,156 +538,8 @@ Asylum cases are complex and require thorough preparation. The Correa-Pilgram Fi
 **Contact us for a confidential consultation about your asylum case.**
     `,
   },
-};
+];
 
-export function generateStaticParams() {
-  return Object.keys(blogPosts).map((slug) => ({ slug }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const post = blogPosts[slug];
-  if (!post) return { title: 'Article Not Found' };
-  
-  return {
-    title: `${post.title} - The Correa-Pilgram Firm, PLLC`,
-    description: post.excerpt,
-  };
-}
-
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const post = blogPosts[slug];
-  
-  if (!post) {
-    notFound();
-  }
-
-  return (
-    <main className="min-h-screen bg-white">
-      {/* Header */}
-      <section className="py-8 bg-neutral-50 border-b border-neutral-200">
-        <div className="container-custom">
-          <Link 
-            href="/blog" 
-            className="inline-flex items-center gap-2 text-primary hover:text-primary-600 font-medium mb-6"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Blog
-          </Link>
-          
-          <div className="max-w-3xl">
-            <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              {post.category}
-            </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-semibold text-neutral-800 leading-tight mt-3 mb-6">
-              {post.title}
-            </h1>
-            
-            <div className="flex flex-wrap items-center gap-4 text-sm text-neutral-600">
-              <div className="flex items-center gap-2">
-                <User className="w-4 h-4" />
-                <span>{post.author}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                <span>{post.date}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                <span>{post.readTime}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Image */}
-      <section className="relative h-64 md:h-96 lg:h-[500px]">
-        <Image
-          src={post.image}
-          alt={post.title}
-          fill
-          className="object-cover"
-          priority
-        />
-      </section>
-
-      {/* Content */}
-      <section className="py-12">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto">
-            <article className="prose prose-lg prose-neutral max-w-none">
-              <div 
-                className="[&>h2]:text-2xl [&>h2]:font-serif [&>h2]:font-semibold [&>h2]:text-neutral-800 [&>h2]:mt-10 [&>h2]:mb-4
-                           [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-neutral-800 [&>h3]:mt-8 [&>h3]:mb-3
-                           [&>p]:text-neutral-700 [&>p]:leading-relaxed [&>p]:mb-4
-                           [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ul>li]:text-neutral-700 [&>ul>li]:mb-2
-                           [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4 [&>ol>li]:text-neutral-700 [&>ol>li]:mb-2
-                           [&>strong]:font-semibold [&>strong]:text-neutral-800"
-                dangerouslySetInnerHTML={{ 
-                  __html: post.content
-                    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-                    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                    .replace(/^- (.+)$/gm, '<li>$1</li>')
-                    .replace(/(<li>.*<\/li>\n?)+/g, '<ul>$&</ul>')
-                    .replace(/\n\n/g, '</p><p>')
-                    .replace(/^(?!<[hulo])/gm, '<p>')
-                    .replace(/(?<![>])$/gm, '</p>')
-                }}
-              />
-            </article>
-
-            {/* CTA */}
-            <div className="mt-12 p-8 bg-primary-50 rounded-2xl border border-primary-100">
-              <h3 className="text-xl font-serif font-semibold text-neutral-800 mb-3">
-                Need Legal Assistance?
-              </h3>
-              <p className="text-neutral-600 mb-6">
-                If you have questions about your immigration case, The Correa-Pilgram Firm, PLLC is here to help. 
-                Schedule a consultation to discuss your options.
-              </p>
-              <Link 
-                href="/consultation"
-                className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-600 transition-colors"
-              >
-                Schedule a Consultation
-              </Link>
-            </div>
-
-            {/* Share */}
-            <div className="mt-8 pt-8 border-t border-neutral-200">
-              <div className="flex items-center gap-4">
-                <span className="text-sm font-medium text-neutral-700">Share this article:</span>
-                <div className="flex gap-2">
-                  <a 
-                    href="#" 
-                    className="w-10 h-10 rounded-lg bg-neutral-100 hover:bg-primary hover:text-white flex items-center justify-center transition-colors"
-                    aria-label="Share on Facebook"
-                  >
-                    <Facebook className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="#" 
-                    className="w-10 h-10 rounded-lg bg-neutral-100 hover:bg-primary hover:text-white flex items-center justify-center transition-colors"
-                    aria-label="Share on Twitter"
-                  >
-                    <Twitter className="w-5 h-5" />
-                  </a>
-                  <a 
-                    href="#" 
-                    className="w-10 h-10 rounded-lg bg-neutral-100 hover:bg-primary hover:text-white flex items-center justify-center transition-colors"
-                    aria-label="Share on LinkedIn"
-                  >
-                    <Linkedin className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
+export const blogPostsBySlug: Record<string, BlogPost> = Object.fromEntries(
+  blogPosts.map((p) => [p.slug, p])
+);

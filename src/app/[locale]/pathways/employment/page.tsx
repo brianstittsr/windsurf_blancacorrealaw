@@ -1,134 +1,93 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
 import { Briefcase, ArrowRight, CheckCircle, Clock, FileText, Building, AlertCircle } from 'lucide-react';
 
-export const metadata = {
-  title: 'Employment-Based Immigration - The Correa-Pilgram Firm, PLLC',
-  description: 'Navigate work visas and employment-based green cards. Expert guidance on H-1B, L-1, TN visas, and employment immigration in North Carolina.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pathwayEmployment' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function EmploymentImmigrationPage() {
+export default function EmploymentImmigrationPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('pathwayEmployment');
+
   const visaTypes = [
     {
-      title: 'H-1B Specialty Occupation',
-      description: 'For professionals in specialty occupations requiring theoretical or technical expertise.',
-      duration: 'Initial 3 years, extendable to 6 years',
-      requirements: [
-        'Bachelor\'s degree or higher (or equivalent)',
-        'Job offer from U.S. employer',
-        'Specialty occupation position',
-        'Labor Condition Application (LCA) approved',
-      ],
-      benefits: [
-        'Dual intent (can pursue green card)',
-        'Spouse can apply for work authorization',
-        'Can change employers with new petition',
-      ],
+      title: t('v1Title'),
+      description: t('v1Desc'),
+      duration: t('v1Dur'),
+      requirements: [t('v1R1'), t('v1R2'), t('v1R3'), t('v1R4')],
+      benefits: [t('v1B1'), t('v1B2'), t('v1B3')],
     },
     {
-      title: 'L-1 Intracompany Transfer',
-      description: 'For employees transferring from a foreign office to a U.S. office of the same company.',
-      duration: 'L-1A: up to 7 years, L-1B: up to 5 years',
-      requirements: [
-        'Worked for company abroad for 1 year in last 3 years',
-        'Transferring to related U.S. company',
-        'Manager/Executive (L-1A) or Specialized Knowledge (L-1B)',
-        'Qualifying relationship between entities',
-      ],
-      benefits: [
-        'No annual cap or lottery',
-        'Faster processing available',
-        'Path to green card (especially L-1A)',
-      ],
+      title: t('v2Title'),
+      description: t('v2Desc'),
+      duration: t('v2Dur'),
+      requirements: [t('v2R1'), t('v2R2'), t('v2R3'), t('v2R4')],
+      benefits: [t('v2B1'), t('v2B2'), t('v2B3')],
     },
     {
-      title: 'TN NAFTA Professional',
-      description: 'For Canadian and Mexican citizens in certain professional occupations.',
-      duration: 'Initial 3 years, renewable indefinitely',
-      requirements: [
-        'Canadian or Mexican citizenship',
-        'Job offer in qualifying profession',
-        'Required credentials for profession',
-        'Temporary intent (not dual intent)',
-      ],
-      benefits: [
-        'No annual cap',
-        'Fast processing at port of entry',
-        'Spouse and children can accompany',
-      ],
+      title: t('v3Title'),
+      description: t('v3Desc'),
+      duration: t('v3Dur'),
+      requirements: [t('v3R1'), t('v3R2'), t('v3R3'), t('v3R4')],
+      benefits: [t('v3B1'), t('v3B2'), t('v3B3')],
     },
     {
-      title: 'O-1 Extraordinary Ability',
-      description: 'For individuals with extraordinary ability in sciences, arts, education, business, or athletics.',
-      duration: 'Initial 3 years, renewable in 1-year increments',
-      requirements: [
-        'Extraordinary ability in field',
-        'National or international recognition',
-        'Substantial documentation of achievements',
-        'Job offer or contract in field',
-      ],
-      benefits: [
-        'No annual cap',
-        'Dual intent allowed',
-        'Can work for multiple employers',
-      ],
+      title: t('v4Title'),
+      description: t('v4Desc'),
+      duration: t('v4Dur'),
+      requirements: [t('v4R1'), t('v4R2'), t('v4R3'), t('v4R4')],
+      benefits: [t('v4B1'), t('v4B2'), t('v4B3')],
     },
   ];
 
   const greenCardCategories = [
     {
       category: 'EB-1',
-      title: 'Priority Workers',
-      description: 'For individuals with extraordinary ability, outstanding professors/researchers, and multinational executives.',
-      waitTime: 'Current (no backlog)',
+      title: t('gc1Title'),
+      description: t('gc1Desc'),
+      waitTime: t('gc1Wait'),
       noLaborCert: true,
     },
     {
       category: 'EB-2',
-      title: 'Advanced Degree Professionals',
-      description: 'For professionals with advanced degrees or exceptional ability in sciences, arts, or business.',
-      waitTime: '1-3 years (varies by country)',
+      title: t('gc2Title'),
+      description: t('gc2Desc'),
+      waitTime: t('gc2Wait'),
       noLaborCert: false,
     },
     {
       category: 'EB-3',
-      title: 'Skilled Workers & Professionals',
-      description: 'For skilled workers, professionals with bachelor\'s degrees, and other workers.',
-      waitTime: '2-5 years (varies by country)',
+      title: t('gc3Title'),
+      description: t('gc3Desc'),
+      waitTime: t('gc3Wait'),
       noLaborCert: false,
     },
   ];
 
   const processSteps = [
-    {
-      step: 1,
-      title: 'Determine Visa Category',
-      description: 'Assess qualifications and job requirements to identify the most appropriate visa type.',
-      duration: '1-2 weeks',
-    },
-    {
-      step: 2,
-      title: 'Employer Preparation',
-      description: 'Employer files required applications (LCA, PERM, etc.) and gathers documentation.',
-      duration: '2-6 months',
-    },
-    {
-      step: 3,
-      title: 'File Petition',
-      description: 'Submit visa petition (Form I-129 for nonimmigrant, I-140 for immigrant) with USCIS.',
-      duration: '3-8 months',
-    },
-    {
-      step: 4,
-      title: 'Visa Application',
-      description: 'If outside U.S., apply for visa at consulate. If inside, file for status change.',
-      duration: '2-4 months',
-    },
-    {
-      step: 5,
-      title: 'Entry/Status Change',
-      description: 'Enter U.S. with visa or receive approval for status change.',
-      duration: '1-2 weeks',
-    },
+    { step: 1, title: t('step1Title'), description: t('step1Desc'), duration: t('step1Dur') },
+    { step: 2, title: t('step2Title'), description: t('step2Desc'), duration: t('step2Dur') },
+    { step: 3, title: t('step3Title'), description: t('step3Desc'), duration: t('step3Dur') },
+    { step: 4, title: t('step4Title'), description: t('step4Desc'), duration: t('step4Dur') },
+    { step: 5, title: t('step5Title'), description: t('step5Desc'), duration: t('step5Dur') },
   ];
 
   return (
@@ -141,54 +100,53 @@ export default function EmploymentImmigrationPage() {
               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-soft mb-6">
                 <Briefcase className="w-4 h-4 text-secondary" />
                 <span className="text-sm font-medium text-neutral-700">
-                  Employment-Based Immigration
+                  {t('heroBadge')}
                 </span>
               </div>
-              
+
               <h1 className="text-display font-bold text-neutral-900 mb-6">
-                Build Your Career in the United States
+                {t('heroTitle')}
               </h1>
-              
+
               <p className="text-body text-neutral-700 mb-8">
-                Whether you're a skilled professional, executive, or specialized worker, we help 
-                you navigate work visas and employment-based green cards to achieve your career goals.
+                {t('heroText')}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/consultation" className="btn-primary inline-flex items-center justify-center gap-2">
-                  Schedule Consultation
+                  {t('heroButton1')}
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link href="/assessment" className="btn-outline inline-flex items-center justify-center gap-2">
-                  Check Eligibility
+                  {t('heroButton2')}
                 </Link>
               </div>
             </div>
 
             <div className="bg-white rounded-pathway shadow-card p-8">
               <h3 className="text-xl font-bold text-neutral-900 mb-4">
-                Quick Facts
+                {t('quickFacts')}
               </h3>
               <div className="space-y-4">
                 <div className="flex gap-3">
                   <Clock className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Processing Time</p>
-                    <p className="text-sm text-neutral-600">3-12 months (varies by visa type)</p>
+                    <p className="font-semibold text-neutral-900">{t('fact1Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact1Text')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <FileText className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Main Forms</p>
-                    <p className="text-sm text-neutral-600">I-129 (nonimmigrant), I-140 (immigrant)</p>
+                    <p className="font-semibold text-neutral-900">{t('fact2Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact2Text')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <Building className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Employer Required</p>
-                    <p className="text-sm text-neutral-600">Most employment visas require sponsorship</p>
+                    <p className="font-semibold text-neutral-900">{t('fact3Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact3Text')}</p>
                   </div>
                 </div>
               </div>
@@ -202,10 +160,10 @@ export default function EmploymentImmigrationPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Common Work Visa Types
+              {t('visasTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Different visa categories serve different types of workers and employment situations.
+              {t('visasText')}
             </p>
           </div>
 
@@ -220,17 +178,17 @@ export default function EmploymentImmigrationPage() {
                     <Briefcase className="w-5 h-5 text-secondary" />
                   </div>
                 </div>
-                
+
                 <p className="text-neutral-700 mb-4">{visa.description}</p>
-                
+
                 <div className="bg-secondary-50 rounded-lg px-4 py-2 mb-6 inline-block">
                   <p className="text-sm font-medium text-secondary-900">
-                    Duration: {visa.duration}
+                    {t('durationLabel')} {visa.duration}
                   </p>
                 </div>
-                
+
                 <div className="mb-6">
-                  <p className="font-semibold text-neutral-900 mb-3">Requirements:</p>
+                  <p className="font-semibold text-neutral-900 mb-3">{t('reqsLabel')}</p>
                   <ul className="space-y-2">
                     {visa.requirements.map((req) => (
                       <li key={req} className="flex items-start gap-2 text-sm text-neutral-700">
@@ -240,9 +198,9 @@ export default function EmploymentImmigrationPage() {
                     ))}
                   </ul>
                 </div>
-                
+
                 <div>
-                  <p className="font-semibold text-neutral-900 mb-3">Key Benefits:</p>
+                  <p className="font-semibold text-neutral-900 mb-3">{t('benefitsLabel')}</p>
                   <ul className="space-y-2">
                     {visa.benefits.map((benefit) => (
                       <li key={benefit} className="flex items-start gap-2 text-sm text-neutral-700">
@@ -263,10 +221,10 @@ export default function EmploymentImmigrationPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Employment-Based Green Cards
+              {t('gcTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Permanent residence through employment offers long-term stability and career flexibility.
+              {t('gcText')}
             </p>
           </div>
 
@@ -281,21 +239,21 @@ export default function EmploymentImmigrationPage() {
                     {gc.title}
                   </h3>
                 </div>
-                
+
                 <p className="text-neutral-700 text-sm mb-4 text-center">
                   {gc.description}
                 </p>
-                
+
                 <div className="space-y-3">
                   <div className="bg-neutral-50 rounded-lg p-3">
-                    <p className="text-xs font-semibold text-neutral-600 mb-1">Wait Time</p>
+                    <p className="text-xs font-semibold text-neutral-600 mb-1">{t('waitLabel')}</p>
                     <p className="text-sm font-medium text-neutral-900">{gc.waitTime}</p>
                   </div>
-                  
+
                   {gc.noLaborCert && (
                     <div className="bg-green-50 border border-green-200 rounded-lg p-3">
                       <p className="text-xs font-semibold text-green-800">
-                        ✓ No Labor Certification Required
+                        {t('noLaborCert')}
                       </p>
                     </div>
                   )}
@@ -311,10 +269,10 @@ export default function EmploymentImmigrationPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              The Employment Immigration Process
+              {t('processTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Understanding the process helps you and your employer prepare effectively.
+              {t('processText')}
             </p>
           </div>
 
@@ -330,7 +288,7 @@ export default function EmploymentImmigrationPage() {
                       <div className="w-0.5 h-16 bg-secondary/20 mx-auto mt-4" />
                     )}
                   </div>
-                  
+
                   <div className="flex-1 pb-8">
                     <div className="bg-neutral-50 rounded-lg p-6">
                       <div className="flex items-start justify-between mb-2">
@@ -358,21 +316,18 @@ export default function EmploymentImmigrationPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h1 font-bold text-neutral-900 mb-8 text-center">
-              Common Challenges & Solutions
+              {t('challengesTitle')}
             </h2>
-            
+
             <div className="space-y-6">
               <div className="bg-white rounded-lg p-6 border-l-4 border-secondary">
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">H-1B Lottery System</h3>
-                    <p className="text-neutral-700 mb-2">
-                      H-1B visas are subject to an annual cap and lottery system, making approval uncertain.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('ch1Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('ch1Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We help identify alternative visa options (L-1, O-1, TN) 
-                      and develop backup strategies if lottery is unsuccessful.
+                      <strong>{t('ourSolution')}</strong> {t('ch1Sol')}
                     </p>
                   </div>
                 </div>
@@ -382,13 +337,10 @@ export default function EmploymentImmigrationPage() {
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Labor Certification Process</h3>
-                    <p className="text-neutral-700 mb-2">
-                      PERM labor certification requires proving no qualified U.S. workers are available.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('ch2Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('ch2Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We guide employers through the recruitment process 
-                      and ensure compliance with all DOL requirements.
+                      <strong>{t('ourSolution')}</strong> {t('ch2Sol')}
                     </p>
                   </div>
                 </div>
@@ -398,13 +350,10 @@ export default function EmploymentImmigrationPage() {
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-accent-700 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Maintaining Status</h3>
-                    <p className="text-neutral-700 mb-2">
-                      Changing employers or job duties can affect visa status and require new petitions.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('ch3Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('ch3Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We advise on portability rules, timing of job changes, 
-                      and ensure continuous legal status throughout transitions.
+                      <strong>{t('ourSolution')}</strong> {t('ch3Sol')}
                     </p>
                   </div>
                 </div>
@@ -419,61 +368,60 @@ export default function EmploymentImmigrationPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-h1 font-bold text-neutral-900 mb-6">
-              For Employers
+              {t('employersTitle')}
             </h2>
             <p className="text-body text-neutral-700 mb-8">
-              Hiring international talent requires understanding complex immigration regulations. 
-              We help employers navigate the sponsorship process efficiently and compliantly.
+              {t('employersText')}
             </p>
-            
+
             <div className="grid md:grid-cols-2 gap-6 text-left mb-8">
               <div className="bg-neutral-50 rounded-lg p-6">
-                <h3 className="font-bold text-neutral-900 mb-3">We Help Employers With:</h3>
+                <h3 className="font-bold text-neutral-900 mb-3">{t('empHelpTitle')}</h3>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>Determining appropriate visa categories</span>
+                    <span>{t('empHelp1')}</span>
                   </li>
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>Labor Condition Applications (LCA)</span>
+                    <span>{t('empHelp2')}</span>
                   </li>
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>PERM labor certification</span>
+                    <span>{t('empHelp3')}</span>
                   </li>
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>I-9 compliance and audits</span>
+                    <span>{t('empHelp4')}</span>
                   </li>
                 </ul>
               </div>
-              
+
               <div className="bg-neutral-50 rounded-lg p-6">
-                <h3 className="font-bold text-neutral-900 mb-3">Benefits of Working With Us:</h3>
+                <h3 className="font-bold text-neutral-900 mb-3">{t('empBenTitle')}</h3>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>Streamlined petition preparation</span>
+                    <span>{t('empBen1')}</span>
                   </li>
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>Reduced risk of RFEs and denials</span>
+                    <span>{t('empBen2')}</span>
                   </li>
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>Compliance with changing regulations</span>
+                    <span>{t('empBen3')}</span>
                   </li>
                   <li className="flex items-start gap-2 text-neutral-700">
                     <CheckCircle className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                    <span>Dedicated support throughout process</span>
+                    <span>{t('empBen4')}</span>
                   </li>
                 </ul>
               </div>
             </div>
-            
+
             <Link href="/consultation" className="btn-primary inline-flex items-center gap-2">
-              Schedule Employer Consultation
+              {t('empButton')}
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
@@ -484,25 +432,24 @@ export default function EmploymentImmigrationPage() {
       <section className="py-20 bg-gradient-to-br from-secondary to-secondary-700">
         <div className="container-custom text-center">
           <h2 className="text-h1 font-bold text-white mb-6">
-            Ready to Advance Your Career?
+            {t('ctaTitle')}
           </h2>
           <p className="text-xl text-secondary-50 mb-8 max-w-2xl mx-auto">
-            Let us help you navigate employment-based immigration. Schedule a consultation 
-            to discuss your work visa or green card options.
+            {t('ctaText')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/consultation" 
+            <Link
+              href="/consultation"
               className="bg-white text-secondary px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-secondary-50 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Schedule Consultation
+              {t('ctaButton1')}
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-white/10 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Contact Us
+              {t('ctaButton2')}
             </Link>
           </div>
         </div>

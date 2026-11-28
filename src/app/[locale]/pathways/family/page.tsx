@@ -1,114 +1,70 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
 import { Heart, ArrowRight, CheckCircle, Clock, FileText, Users, AlertCircle } from 'lucide-react';
 
-export const metadata = {
-  title: 'Family-Based Immigration - The Correa-Pilgram Firm, PLLC',
-  description: 'Reunite with your loved ones through family-based immigration. Expert guidance on spouse visas, parent petitions, and family green cards in North Carolina.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'pathwayFamily' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function FamilyImmigrationPage() {
+export default function FamilyImmigrationPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('pathwayFamily');
+
   const processSteps = [
-    {
-      step: 1,
-      title: 'Determine Eligibility',
-      description: 'Assess your relationship and determine which family-based category applies to your situation.',
-      duration: '1-2 weeks',
-    },
-    {
-      step: 2,
-      title: 'File Petition (Form I-130)',
-      description: 'Submit the immigrant petition for your family member with supporting documentation.',
-      duration: '12-24 months',
-    },
-    {
-      step: 3,
-      title: 'Wait for Priority Date',
-      description: 'For preference categories, wait until your priority date becomes current.',
-      duration: 'Varies by category',
-    },
-    {
-      step: 4,
-      title: 'Apply for Green Card',
-      description: 'File adjustment of status (if in U.S.) or consular processing (if abroad).',
-      duration: '8-18 months',
-    },
-    {
-      step: 5,
-      title: 'Attend Interview',
-      description: 'Complete biometrics and attend the immigration interview.',
-      duration: '2-6 months',
-    },
-    {
-      step: 6,
-      title: 'Receive Green Card',
-      description: 'Upon approval, your family member receives their permanent resident card.',
-      duration: '2-4 weeks',
-    },
+    { step: 1, title: t('step1Title'), description: t('step1Desc'), duration: t('step1Dur') },
+    { step: 2, title: t('step2Title'), description: t('step2Desc'), duration: t('step2Dur') },
+    { step: 3, title: t('step3Title'), description: t('step3Desc'), duration: t('step3Dur') },
+    { step: 4, title: t('step4Title'), description: t('step4Desc'), duration: t('step4Dur') },
+    { step: 5, title: t('step5Title'), description: t('step5Desc'), duration: t('step5Dur') },
+    { step: 6, title: t('step6Title'), description: t('step6Desc'), duration: t('step6Dur') },
   ];
 
   const categories = [
     {
-      title: 'Immediate Relatives (No Wait Time)',
+      title: t('cat1Title'),
       icon: Heart,
       color: 'primary',
-      relationships: [
-        'Spouses of U.S. citizens',
-        'Unmarried children under 21 of U.S. citizens',
-        'Parents of U.S. citizens (if petitioner is 21+)',
-      ],
-      benefits: [
-        'No annual quota limits',
-        'Fastest processing times',
-        'Can apply for work authorization immediately',
-      ],
+      relationships: [t('cat1R1'), t('cat1R2'), t('cat1R3')],
+      benefits: [t('cat1B1'), t('cat1B2'), t('cat1B3')],
     },
     {
-      title: 'Family Preference Categories',
+      title: t('cat2Title'),
       icon: Users,
       color: 'secondary',
-      relationships: [
-        'F1: Unmarried adult children of U.S. citizens',
-        'F2A: Spouses and children of green card holders',
-        'F2B: Unmarried adult children of green card holders',
-        'F3: Married children of U.S. citizens',
-        'F4: Siblings of U.S. citizens (if petitioner is 21+)',
-      ],
-      benefits: [
-        'Path to permanent residence',
-        'Can eventually sponsor other family members',
-        'Access to U.S. education and healthcare',
-      ],
+      relationships: [t('cat2R1'), t('cat2R2'), t('cat2R3'), t('cat2R4'), t('cat2R5')],
+      benefits: [t('cat2B1'), t('cat2B2'), t('cat2B3')],
     },
   ];
 
   const requirements = [
     {
-      title: 'Petitioner Requirements',
-      items: [
-        'Must be a U.S. citizen or lawful permanent resident',
-        'Must be at least 21 years old (for some categories)',
-        'Must meet minimum income requirements (Form I-864)',
-        'Must prove genuine family relationship',
-      ],
+      title: t('req1Title'),
+      items: [t('req1I1'), t('req1I2'), t('req1I3'), t('req1I4')],
     },
     {
-      title: 'Beneficiary Requirements',
-      items: [
-        'Must have qualifying family relationship',
-        'Must be admissible to the United States',
-        'Must not have certain criminal or immigration violations',
-        'Must undergo medical examination',
-      ],
+      title: t('req2Title'),
+      items: [t('req2I1'), t('req2I2'), t('req2I3'), t('req2I4')],
     },
     {
-      title: 'Documentation Needed',
-      items: [
-        'Proof of U.S. citizenship or permanent residence',
-        'Birth certificates and marriage certificates',
-        'Proof of termination of previous marriages',
-        'Financial documents (tax returns, pay stubs)',
-        'Police certificates and medical records',
-      ],
+      title: t('req3Title'),
+      items: [t('req3I1'), t('req3I2'), t('req3I3'), t('req3I4'), t('req3I5')],
     },
   ];
 
@@ -122,54 +78,53 @@ export default function FamilyImmigrationPage() {
               <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-soft mb-6">
                 <Heart className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-neutral-700">
-                  Family-Based Immigration
+                  {t('heroBadge')}
                 </span>
               </div>
-              
+
               <h1 className="text-display font-bold text-neutral-900 mb-6">
-                Reunite With Your Loved Ones
+                {t('heroTitle')}
               </h1>
-              
+
               <p className="text-body text-neutral-700 mb-8">
-                Family is everything. We help U.S. citizens and permanent residents bring their 
-                family members to the United States through the family-based immigration process.
+                {t('heroText')}
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/consultation" className="btn-primary inline-flex items-center justify-center gap-2">
-                  Schedule Consultation
+                  {t('heroButton1')}
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <Link href="/assessment" className="btn-outline inline-flex items-center justify-center gap-2">
-                  Check Eligibility
+                  {t('heroButton2')}
                 </Link>
               </div>
             </div>
 
             <div className="bg-white rounded-pathway shadow-card p-8">
               <h3 className="text-xl font-bold text-neutral-900 mb-4">
-                Quick Facts
+                {t('quickFacts')}
               </h3>
               <div className="space-y-4">
                 <div className="flex gap-3">
                   <Clock className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Processing Time</p>
-                    <p className="text-sm text-neutral-600">12-36 months (varies by category)</p>
+                    <p className="font-semibold text-neutral-900">{t('fact1Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact1Text')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <FileText className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Main Form</p>
-                    <p className="text-sm text-neutral-600">Form I-130 (Petition for Alien Relative)</p>
+                    <p className="font-semibold text-neutral-900">{t('fact2Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact2Text')}</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
                   <Users className="w-5 h-5 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-neutral-900">Who Can Petition</p>
-                    <p className="text-sm text-neutral-600">U.S. citizens and green card holders</p>
+                    <p className="font-semibold text-neutral-900">{t('fact3Title')}</p>
+                    <p className="text-sm text-neutral-600">{t('fact3Text')}</p>
                   </div>
                 </div>
               </div>
@@ -183,11 +138,10 @@ export default function FamilyImmigrationPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Family Immigration Categories
+              {t('categoriesTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Different family relationships fall into different categories, each with its own 
-              processing times and requirements.
+              {t('categoriesText')}
             </p>
           </div>
 
@@ -199,13 +153,13 @@ export default function FamilyImmigrationPage() {
                   <div className={`w-12 h-12 bg-${category.color}/10 rounded-lg flex items-center justify-center mb-6`}>
                     <Icon className={`w-6 h-6 text-${category.color}`} />
                   </div>
-                  
+
                   <h3 className="text-h3 font-bold text-neutral-900 mb-4">
                     {category.title}
                   </h3>
-                  
+
                   <div className="mb-6">
-                    <p className="font-semibold text-neutral-900 mb-3">Eligible Relationships:</p>
+                    <p className="font-semibold text-neutral-900 mb-3">{t('eligibleRels')}</p>
                     <ul className="space-y-2">
                       {category.relationships.map((rel) => (
                         <li key={rel} className="flex items-start gap-2 text-neutral-700">
@@ -215,9 +169,9 @@ export default function FamilyImmigrationPage() {
                       ))}
                     </ul>
                   </div>
-                  
+
                   <div>
-                    <p className="font-semibold text-neutral-900 mb-3">Benefits:</p>
+                    <p className="font-semibold text-neutral-900 mb-3">{t('benefitsLabel')}</p>
                     <ul className="space-y-2">
                       {category.benefits.map((benefit) => (
                         <li key={benefit} className="flex items-start gap-2 text-neutral-700">
@@ -239,10 +193,10 @@ export default function FamilyImmigrationPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              The Family Immigration Process
+              {t('processTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Understanding the steps involved helps you prepare for your family's immigration journey.
+              {t('processText')}
             </p>
           </div>
 
@@ -258,7 +212,7 @@ export default function FamilyImmigrationPage() {
                       <div className="w-0.5 h-16 bg-primary/20 mx-auto mt-4" />
                     )}
                   </div>
-                  
+
                   <div className="flex-1 pb-8">
                     <div className="bg-white rounded-lg p-6 shadow-soft">
                       <div className="flex items-start justify-between mb-2">
@@ -286,10 +240,10 @@ export default function FamilyImmigrationPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              Requirements & Documentation
+              {t('reqsTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Proper documentation is crucial for a successful family immigration petition.
+              {t('reqsText')}
             </p>
           </div>
 
@@ -318,21 +272,18 @@ export default function FamilyImmigrationPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h1 font-bold text-neutral-900 mb-8 text-center">
-              Common Challenges & How We Help
+              {t('challengesTitle')}
             </h2>
-            
+
             <div className="space-y-6">
               <div className="bg-white rounded-lg p-6 border-l-4 border-primary">
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Long Wait Times</h3>
-                    <p className="text-neutral-700 mb-2">
-                      Some family preference categories have wait times of several years.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('ch1Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('ch1Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We help you understand realistic timelines and explore 
-                      alternative options that may be faster.
+                      <strong>{t('ourSolution')}</strong> {t('ch1Sol')}
                     </p>
                   </div>
                 </div>
@@ -342,13 +293,10 @@ export default function FamilyImmigrationPage() {
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-secondary flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Income Requirements</h3>
-                    <p className="text-neutral-700 mb-2">
-                      Petitioners must meet minimum income thresholds to sponsor family members.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('ch2Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('ch2Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We guide you through using joint sponsors or 
-                      alternative evidence of financial support.
+                      <strong>{t('ourSolution')}</strong> {t('ch2Sol')}
                     </p>
                   </div>
                 </div>
@@ -358,13 +306,10 @@ export default function FamilyImmigrationPage() {
                 <div className="flex gap-4">
                   <AlertCircle className="w-6 h-6 text-accent-700 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-neutral-900 mb-2">Proving Genuine Relationships</h3>
-                    <p className="text-neutral-700 mb-2">
-                      USCIS carefully scrutinizes family relationships, especially marriages.
-                    </p>
+                    <h3 className="font-bold text-neutral-900 mb-2">{t('ch3Title')}</h3>
+                    <p className="text-neutral-700 mb-2">{t('ch3Desc')}</p>
                     <p className="text-sm text-neutral-600">
-                      <strong>Our Solution:</strong> We help you compile compelling evidence and prepare 
-                      for interviews to demonstrate the authenticity of your relationship.
+                      <strong>{t('ourSolution')}</strong> {t('ch3Sol')}
                     </p>
                   </div>
                 </div>
@@ -378,25 +323,24 @@ export default function FamilyImmigrationPage() {
       <section className="py-20 bg-gradient-to-br from-primary to-primary-700">
         <div className="container-custom text-center">
           <h2 className="text-h1 font-bold text-white mb-6">
-            Ready to Bring Your Family Together?
+            {t('ctaTitle')}
           </h2>
           <p className="text-xl text-primary-50 mb-8 max-w-2xl mx-auto">
-            Let us guide you through the family immigration process. Schedule a consultation 
-            to discuss your specific situation and explore your options.
+            {t('ctaText')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/consultation" 
+            <Link
+              href="/consultation"
               className="bg-white text-primary px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-primary-50 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Schedule Consultation
+              {t('ctaButton1')}
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link 
-              href="/contact" 
+            <Link
+              href="/contact"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-white/10 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Contact Us
+              {t('ctaButton2')}
             </Link>
           </div>
         </div>

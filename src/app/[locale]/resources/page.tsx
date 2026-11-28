@@ -1,97 +1,55 @@
-import Link from 'next/link';
-import { ArrowRight, FileText, ExternalLink, BookOpen, HelpCircle, Download, Shield } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
+import { ArrowRight, ExternalLink, BookOpen, HelpCircle, Shield } from 'lucide-react';
 
-export const metadata = {
-  title: 'Immigration Resources - The Correa-Pilgram Firm, PLLC',
-  description: 'Helpful immigration resources, guides, and information. Learn about the immigration process, forms, and frequently asked questions.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'resources' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function ResourcesPage() {
+export default function ResourcesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('resources');
+
   const guides = [
-    {
-      title: 'Understanding Family-Based Immigration',
-      description: 'A comprehensive guide to bringing family members to the United States through sponsorship.',
-      category: 'Family Immigration',
-      link: '/pathways/family',
-    },
-    {
-      title: 'The Naturalization Process Explained',
-      description: 'Step-by-step overview of becoming a U.S. citizen through naturalization.',
-      category: 'Citizenship',
-      link: '/pathways/citizenship',
-    },
-    {
-      title: 'Employment Visa Options',
-      description: 'Overview of work visas and employment-based green card categories.',
-      category: 'Employment',
-      link: '/pathways/employment',
-    },
-    {
-      title: 'Preparing for Your USCIS Interview',
-      description: 'Tips and guidance for a successful immigration interview.',
-      category: 'General',
-      link: '/consultation',
-    },
+    { title: t('g1Title'), description: t('g1Desc'), category: t('g1Cat'), link: '/pathways/family' },
+    { title: t('g2Title'), description: t('g2Desc'), category: t('g2Cat'), link: '/pathways/citizenship' },
+    { title: t('g3Title'), description: t('g3Desc'), category: t('g3Cat'), link: '/pathways/employment' },
+    { title: t('g4Title'), description: t('g4Desc'), category: t('g4Cat'), link: '/consultation' },
   ];
 
   const usefulLinks = [
-    {
-      title: 'USCIS Official Website',
-      description: 'U.S. Citizenship and Immigration Services official portal.',
-      url: 'https://www.uscis.gov',
-    },
-    {
-      title: 'USCIS Case Status',
-      description: 'Check the status of your pending immigration case.',
-      url: 'https://egov.uscis.gov/casestatus/landing.do',
-    },
-    {
-      title: 'USCIS Forms',
-      description: 'Download official immigration forms and instructions.',
-      url: 'https://www.uscis.gov/forms',
-    },
-    {
-      title: 'Processing Times',
-      description: 'Check current USCIS processing times by form type.',
-      url: 'https://egov.uscis.gov/processing-times/',
-    },
-    {
-      title: 'State Department Visa Information',
-      description: 'Information about visa applications and consular processing.',
-      url: 'https://travel.state.gov/content/travel/en/us-visas.html',
-    },
-    {
-      title: 'Visa Bulletin',
-      description: 'Monthly updates on visa availability dates.',
-      url: 'https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html',
-    },
+    { title: t('l1Title'), description: t('l1Desc'), url: 'https://www.uscis.gov' },
+    { title: t('l2Title'), description: t('l2Desc'), url: 'https://egov.uscis.gov/casestatus/landing.do' },
+    { title: t('l3Title'), description: t('l3Desc'), url: 'https://www.uscis.gov/forms' },
+    { title: t('l4Title'), description: t('l4Desc'), url: 'https://egov.uscis.gov/processing-times/' },
+    { title: t('l5Title'), description: t('l5Desc'), url: 'https://travel.state.gov/content/travel/en/us-visas.html' },
+    { title: t('l6Title'), description: t('l6Desc'), url: 'https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html' },
   ];
 
   const faqs = [
-    {
-      question: 'How long does the immigration process take?',
-      answer: 'Processing times vary significantly depending on the type of application, your country of origin, and current USCIS workloads. Family-based cases can range from several months to several years. We provide realistic timelines during your consultation.',
-    },
-    {
-      question: 'What documents do I need for my immigration case?',
-      answer: 'Required documents depend on your specific case type. Generally, you will need identity documents, proof of relationships, financial evidence, and supporting documentation. We provide a detailed checklist tailored to your case.',
-    },
-    {
-      question: 'Can I work while my application is pending?',
-      answer: 'In many cases, you can apply for work authorization (Employment Authorization Document) while your case is pending. Eligibility depends on your immigration status and the type of application filed.',
-    },
-    {
-      question: 'What happens if my case is denied?',
-      answer: 'If your case is denied, you may have options to appeal, file a motion to reopen, or explore alternative pathways. We review denial notices carefully and advise on the best course of action.',
-    },
-    {
-      question: 'Do I need an attorney for my immigration case?',
-      answer: 'While not legally required, having an experienced immigration attorney significantly improves your chances of success. Immigration law is complex, and errors can result in delays, denials, or serious consequences.',
-    },
-    {
-      question: 'How much does immigration legal help cost?',
-      answer: 'Fees vary based on the complexity of your case. We provide transparent pricing and discuss all costs during your initial consultation. We believe quality legal help should be accessible.',
-    },
+    { question: t('faq1Q'), answer: t('faq1A') },
+    { question: t('faq2Q'), answer: t('faq2A') },
+    { question: t('faq3Q'), answer: t('faq3A') },
+    { question: t('faq4Q'), answer: t('faq4A') },
+    { question: t('faq5Q'), answer: t('faq5A') },
+    { question: t('faq6Q'), answer: t('faq6A') },
   ];
 
   return (
@@ -101,14 +59,13 @@ export default function ResourcesPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm font-medium text-primary uppercase tracking-wider mb-3">
-              Resources
+              {t('heroBadge')}
             </p>
             <h1 className="text-4xl md:text-5xl font-serif font-semibold text-neutral-800 leading-tight mb-6">
-              Immigration Resources & Guides
+              {t('heroTitle')}
             </h1>
             <p className="text-lg text-neutral-600 leading-relaxed">
-              Helpful information to support your immigration journey. 
-              For personalized guidance, schedule a consultation with our office.
+              {t('heroText')}
             </p>
           </div>
         </div>
@@ -120,13 +77,13 @@ export default function ResourcesPage() {
           <div className="flex items-center gap-3 mb-8">
             <BookOpen className="w-6 h-6 text-primary" />
             <h2 className="text-2xl font-serif font-semibold text-neutral-800">
-              Immigration Guides
+              {t('guidesTitle')}
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {guides.map((guide) => (
-              <Link 
+              <Link
                 key={guide.title}
                 href={guide.link}
                 className="card-elegant group flex flex-col"
@@ -141,7 +98,7 @@ export default function ResourcesPage() {
                   {guide.description}
                 </p>
                 <span className="inline-flex items-center gap-2 text-primary font-medium text-sm">
-                  Read More
+                  {t('readMore')}
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -156,7 +113,7 @@ export default function ResourcesPage() {
           <div className="flex items-center gap-3 mb-8">
             <ExternalLink className="w-6 h-6 text-primary" />
             <h2 className="text-2xl font-serif font-semibold text-neutral-800">
-              Useful Government Links
+              {t('linksTitle')}
             </h2>
           </div>
 
@@ -181,7 +138,7 @@ export default function ResourcesPage() {
           </div>
 
           <p className="text-xs text-neutral-500 mt-6 text-center">
-            These links are provided for informational purposes. We are not affiliated with these government websites.
+            {t('linksNote')}
           </p>
         </div>
       </section>
@@ -192,7 +149,7 @@ export default function ResourcesPage() {
           <div className="flex items-center gap-3 mb-8">
             <HelpCircle className="w-6 h-6 text-primary" />
             <h2 className="text-2xl font-serif font-semibold text-neutral-800">
-              Frequently Asked Questions
+              {t('faqTitle')}
             </h2>
           </div>
 
@@ -216,25 +173,24 @@ export default function ResourcesPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl md:text-3xl font-serif font-semibold text-white mb-4">
-              Have Questions About Your Case?
+              {t('ctaTitle')}
             </h2>
             <p className="text-primary-100 mb-8">
-              These resources provide general information. For advice specific to your 
-              situation, schedule a consultation with our office.
+              {t('ctaText')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link 
-                href="/consultation" 
+              <Link
+                href="/consultation"
                 className="bg-white text-primary-700 px-8 py-4 rounded-xl font-medium hover:bg-neutral-100 transition-colors inline-flex items-center justify-center gap-2"
               >
-                Schedule Consultation
+                {t('ctaButton1')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link 
-                href="/contact" 
+              <Link
+                href="/contact"
                 className="border border-white/30 text-white px-8 py-4 rounded-xl font-medium hover:bg-white/10 transition-colors inline-flex items-center justify-center gap-2"
               >
-                Contact Us
+                {t('ctaButton2')}
               </Link>
             </div>
           </div>
@@ -247,10 +203,7 @@ export default function ResourcesPage() {
           <div className="flex items-start gap-3 max-w-4xl mx-auto">
             <Shield className="w-5 h-5 text-neutral-500 flex-shrink-0 mt-0.5" />
             <p className="text-xs text-neutral-500">
-              <strong>Disclaimer:</strong> The information provided on this page is for general 
-              informational purposes only and does not constitute legal advice. Immigration law 
-              is complex and changes frequently. For advice specific to your situation, please 
-              schedule a consultation with our office.
+              <strong>{t('disclaimerLabel')}</strong> {t('disclaimerText')}
             </p>
           </div>
         </div>

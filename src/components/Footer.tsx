@@ -1,8 +1,10 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
+import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin, Languages } from 'lucide-react';
 
 export default function Footer() {
+  const t = useTranslations('footer');
   const currentYear = new Date().getFullYear();
 
   return (
@@ -15,14 +17,18 @@ export default function Footer() {
             <div className="mb-4">
               <Image
                 src="/images/correa-pilgram-logo-white.png"
-                alt="The Correa-Pilgram Firm, PLLC logo"
+                alt={t('logoAlt')}
                 width={376}
                 height={283}
                 className="h-24 w-auto"
               />
             </div>
             <p className="text-sm mb-6 leading-relaxed">
-              Trusted immigration guidance with compassion and integrity.
+              {t('tagline')}
+            </p>
+            <p className="flex items-center gap-2 text-sm mb-6 text-primary-200">
+              <Languages className="w-4 h-4 flex-shrink-0" />
+              {t('seHablaEspanol')}
             </p>
             <div className="flex gap-4">
               <a
@@ -57,31 +63,31 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
+            <h3 className="text-white font-semibold mb-4">{t('quickLinks')}</h3>
             <ul className="space-y-3">
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About Us
+                  {t('aboutUs')}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-white transition-colors">
-                  Our Services
+                  {t('ourServices')}
                 </Link>
               </li>
               <li>
                 <Link href="/pathways" className="hover:text-white transition-colors">
-                  Immigration Pathways
+                  {t('immigrationPathways')}
                 </Link>
               </li>
               <li>
                 <Link href="/resources" className="hover:text-white transition-colors">
-                  Resources
+                  {t('resources')}
                 </Link>
               </li>
               <li>
                 <Link href="/blog" className="hover:text-white transition-colors">
-                  Blog
+                  {t('blog')}
                 </Link>
               </li>
             </ul>
@@ -89,31 +95,31 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Services</h3>
+            <h3 className="text-white font-semibold mb-4">{t('servicesTitle')}</h3>
             <ul className="space-y-3">
               <li>
                 <Link href="/pathways/family" className="hover:text-white transition-colors">
-                  Family Immigration
+                  {t('familyImmigration')}
                 </Link>
               </li>
               <li>
                 <Link href="/pathways/employment" className="hover:text-white transition-colors">
-                  Employment Visas
+                  {t('employmentVisas')}
                 </Link>
               </li>
               <li>
                 <Link href="/pathways/citizenship" className="hover:text-white transition-colors">
-                  Citizenship
+                  {t('citizenship')}
                 </Link>
               </li>
               <li>
                 <Link href="/pathways/asylum" className="hover:text-white transition-colors">
-                  Asylum & Protection
+                  {t('asylumProtection')}
                 </Link>
               </li>
               <li>
                 <Link href="/consultation" className="hover:text-white transition-colors">
-                  Free Consultation
+                  {t('freeConsultation')}
                 </Link>
               </li>
             </ul>
@@ -121,7 +127,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Contact Us</h3>
+            <h3 className="text-white font-semibold mb-4">{t('contactUs')}</h3>
             <ul className="space-y-4">
               <li className="flex gap-3">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
@@ -145,11 +151,11 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-6">
-              <p className="text-sm font-semibold text-white mb-2">Office Hours</p>
+              <p className="text-sm font-semibold text-white mb-2">{t('officeHours')}</p>
               <p className="text-sm">
-                Monday - Friday: 9:00 AM - 5:00 PM<br />
-                Saturday: By Appointment<br />
-                Sunday: Closed
+                {t('weekday')}<br />
+                {t('saturday')}<br />
+                {t('sunday')}
               </p>
             </div>
           </div>
@@ -161,24 +167,23 @@ export default function Footer() {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p>
-              © {currentYear} The Correa-Pilgram Firm, PLLC. All rights reserved.
+              © {currentYear} The Correa-Pilgram Firm, PLLC. {t('rights')}
             </p>
             <div className="flex gap-6">
               <Link href="/privacy" className="hover:text-white transition-colors">
-                Privacy Policy
+                {t('privacy')}
               </Link>
               <Link href="/terms" className="hover:text-white transition-colors">
-                Terms of Service
+                {t('terms')}
               </Link>
               <Link href="/disclaimer" className="hover:text-white transition-colors">
-                Legal Disclaimer
+                {t('disclaimer')}
               </Link>
             </div>
           </div>
           <div className="mt-4 pt-4 border-t border-neutral-700 text-xs text-neutral-500 text-center">
             <p>
-              This website is for informational purposes only and does not constitute legal advice. 
-              Contacting us does not create an attorney-client relationship.
+              {t('legalNote')}
             </p>
           </div>
         </div>

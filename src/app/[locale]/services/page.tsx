@@ -1,96 +1,79 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
+import type { Metadata } from 'next';
 import { Heart, Briefcase, Flag, Shield, FileText, Users, ArrowRight, CheckCircle } from 'lucide-react';
 
-export const metadata = {
-  title: 'Immigration Services - The Correa-Pilgram Firm, PLLC',
-  description: 'Comprehensive immigration legal services including family-based immigration, employment visas, citizenship, asylum, and more in North Carolina.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'servicesPage' });
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  };
+}
 
-export default function ServicesPage() {
+export default function ServicesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+  const t = useTranslations('servicesPage');
+
   const services = [
     {
       icon: Heart,
-      title: 'Family-Based Immigration',
-      description: 'Reunite with your loved ones through family sponsorship petitions and green card applications.',
-      features: [
-        'Immediate relative petitions (spouses, parents, children)',
-        'Family preference categories',
-        'Fiancé(e) visas (K-1)',
-        'Adjustment of status',
-        'Consular processing',
-      ],
+      title: t('s1Title'),
+      description: t('s1Desc'),
+      features: [t('s1F1'), t('s1F2'), t('s1F3'), t('s1F4'), t('s1F5')],
       link: '/pathways/family',
       color: 'primary',
     },
     {
       icon: Briefcase,
-      title: 'Employment-Based Immigration',
-      description: 'Navigate work visa options and employment-based green cards for professionals and workers.',
-      features: [
-        'H-1B specialty occupation visas',
-        'L-1 intracompany transfer visas',
-        'TN NAFTA professional visas',
-        'Employment-based green cards (EB-1, EB-2, EB-3)',
-        'Labor certification (PERM)',
-      ],
+      title: t('s2Title'),
+      description: t('s2Desc'),
+      features: [t('s2F1'), t('s2F2'), t('s2F3'), t('s2F4'), t('s2F5')],
       link: '/pathways/employment',
       color: 'secondary',
     },
     {
       icon: Flag,
-      title: 'Citizenship & Naturalization',
-      description: 'Achieve your dream of becoming a U.S. citizen through the naturalization process.',
-      features: [
-        'Naturalization applications (N-400)',
-        'Citizenship eligibility assessment',
-        'Interview preparation',
-        'Certificate of citizenship',
-        'Derivative citizenship',
-      ],
+      title: t('s3Title'),
+      description: t('s3Desc'),
+      features: [t('s3F1'), t('s3F2'), t('s3F3'), t('s3F4'), t('s3F5')],
       link: '/pathways/citizenship',
       color: 'accent',
     },
     {
       icon: Shield,
-      title: 'Asylum & Humanitarian Relief',
-      description: 'Seek protection and safety through asylum and other humanitarian immigration options.',
-      features: [
-        'Asylum applications',
-        'Withholding of removal',
-        'Convention Against Torture (CAT)',
-        'Special Immigrant Juvenile Status (SIJS)',
-        'U visas for crime victims',
-        'T visas for trafficking victims',
-      ],
+      title: t('s4Title'),
+      description: t('s4Desc'),
+      features: [t('s4F1'), t('s4F2'), t('s4F3'), t('s4F4'), t('s4F5'), t('s4F6')],
       link: '/pathways/asylum',
       color: 'primary',
     },
     {
       icon: FileText,
-      title: 'Deportation Defense',
-      description: 'Strong legal representation in removal proceedings and immigration court.',
-      features: [
-        'Removal defense',
-        'Cancellation of removal',
-        'Bond hearings',
-        'Appeals to BIA and federal courts',
-        'Motions to reopen or reconsider',
-      ],
+      title: t('s5Title'),
+      description: t('s5Desc'),
+      features: [t('s5F1'), t('s5F2'), t('s5F3'), t('s5F4'), t('s5F5')],
       link: '/services/deportation-defense',
       color: 'secondary',
     },
     {
       icon: Users,
-      title: 'Other Immigration Services',
-      description: 'Additional immigration services to meet your unique needs.',
-      features: [
-        'Travel documents and advance parole',
-        'Work authorization (EAD)',
-        'Waivers of inadmissibility',
-        'Consular processing support',
-        'Immigration status consultations',
-      ],
+      title: t('s6Title'),
+      description: t('s6Desc'),
+      features: [t('s6F1'), t('s6F2'), t('s6F3'), t('s6F4'), t('s6F5')],
       link: '/contact',
       color: 'accent',
     },
@@ -104,22 +87,20 @@ export default function ServicesPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-xl">
               <h1 className="text-display font-serif font-bold text-neutral-900 mb-6">
-                Immigration Legal Services
+                {t('heroTitle')}
               </h1>
               <p className="text-body text-neutral-700 mb-8">
-                Comprehensive immigration law services tailored to your unique situation. 
-                From family reunification to citizenship, we guide you through every step 
-                of your immigration journey.
+                {t('heroText')}
               </p>
               <Link href="/consultation" className="btn-primary inline-flex items-center gap-2">
-                Schedule Free Consultation
+                {t('heroButton')}
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </div>
             <div className="relative hidden lg:block">
               <Image
                 src="/images/legal-scales.jpg"
-                alt="Scales of Justice - Fair Legal Representation"
+                alt={t('heroImageAlt')}
                 width={600}
                 height={400}
                 className="rounded-2xl shadow-xl object-cover"
@@ -137,9 +118,9 @@ export default function ServicesPage() {
             {services.map((service, index) => {
               const Icon = service.icon;
               const isEven = index % 2 === 0;
-              
+
               return (
-                <div 
+                <div
                   key={service.title}
                   className={`grid lg:grid-cols-2 gap-12 items-center ${!isEven ? 'lg:flex-row-reverse' : ''}`}
                 >
@@ -154,11 +135,11 @@ export default function ServicesPage() {
                     <p className="text-neutral-700 mb-6">
                       {service.description}
                     </p>
-                    <Link 
+                    <Link
                       href={service.link}
                       className={`inline-flex items-center gap-2 text-${service.color} font-semibold hover:gap-3 transition-all`}
                     >
-                      Learn More
+                      {t('learnMore')}
                       <ArrowRight className="w-5 h-5" />
                     </Link>
                   </div>
@@ -167,7 +148,7 @@ export default function ServicesPage() {
                   <div className={isEven ? 'lg:order-2' : 'lg:order-1'}>
                     <div className="bg-neutral-50 rounded-pathway p-8">
                       <h3 className="font-semibold text-neutral-900 mb-4">
-                        Services Include:
+                        {t('servicesInclude')}
                       </h3>
                       <ul className="space-y-3">
                         {service.features.map((feature) => (
@@ -191,10 +172,10 @@ export default function ServicesPage() {
         <div className="container-custom">
           <div className="text-center mb-16">
             <h2 className="text-h1 font-bold text-neutral-900 mb-4">
-              How We Work With You
+              {t('processTitle')}
             </h2>
             <p className="text-body text-neutral-700 max-w-2xl mx-auto">
-              Our proven process ensures you receive personalized attention and expert guidance.
+              {t('processText')}
             </p>
           </div>
 
@@ -204,11 +185,9 @@ export default function ServicesPage() {
                 1
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                Initial Consultation
+                {t('proc1Title')}
               </h3>
-              <p className="text-neutral-700">
-                We discuss your situation, goals, and immigration options in detail.
-              </p>
+              <p className="text-neutral-700">{t('proc1Text')}</p>
             </div>
 
             <div className="text-center">
@@ -216,11 +195,9 @@ export default function ServicesPage() {
                 2
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                Case Assessment
+                {t('proc2Title')}
               </h3>
-              <p className="text-neutral-700">
-                We evaluate your eligibility and develop a customized legal strategy.
-              </p>
+              <p className="text-neutral-700">{t('proc2Text')}</p>
             </div>
 
             <div className="text-center">
@@ -228,11 +205,9 @@ export default function ServicesPage() {
                 3
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                Application Preparation
+                {t('proc3Title')}
               </h3>
-              <p className="text-neutral-700">
-                We meticulously prepare and file your applications with supporting documentation.
-              </p>
+              <p className="text-neutral-700">{t('proc3Text')}</p>
             </div>
 
             <div className="text-center">
@@ -240,11 +215,9 @@ export default function ServicesPage() {
                 4
               </div>
               <h3 className="text-xl font-bold text-neutral-900 mb-2">
-                Ongoing Support
+                {t('proc4Title')}
               </h3>
-              <p className="text-neutral-700">
-                We guide you through interviews, respond to requests, and keep you updated.
-              </p>
+              <p className="text-neutral-700">{t('proc4Text')}</p>
             </div>
           </div>
         </div>
@@ -255,7 +228,7 @@ export default function ServicesPage() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-h1 font-bold text-neutral-900 mb-12 text-center">
-              Why Choose The Correa-Pilgram Firm, PLLC
+              {t('whyTitle')}
             </h2>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -267,11 +240,9 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-neutral-900 mb-2">
-                    Bilingual Excellence
+                    {t('why1Title')}
                   </h3>
-                  <p className="text-neutral-700 text-sm">
-                    Truly bilingual service with culturally adapted communication in English and Spanish.
-                  </p>
+                  <p className="text-neutral-700 text-sm">{t('why1Text')}</p>
                 </div>
               </div>
 
@@ -283,11 +254,9 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-neutral-900 mb-2">
-                    Local Expertise
+                    {t('why2Title')}
                   </h3>
-                  <p className="text-neutral-700 text-sm">
-                    Deep knowledge of North Carolina USCIS offices and regional procedures.
-                  </p>
+                  <p className="text-neutral-700 text-sm">{t('why2Text')}</p>
                 </div>
               </div>
 
@@ -299,11 +268,9 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-neutral-900 mb-2">
-                    Personalized Attention
+                    {t('why3Title')}
                   </h3>
-                  <p className="text-neutral-700 text-sm">
-                    Direct access to your attorney, not just paralegals or assistants.
-                  </p>
+                  <p className="text-neutral-700 text-sm">{t('why3Text')}</p>
                 </div>
               </div>
 
@@ -315,11 +282,9 @@ export default function ServicesPage() {
                 </div>
                 <div>
                   <h3 className="font-bold text-neutral-900 mb-2">
-                    Transparent Pricing
+                    {t('why4Title')}
                   </h3>
-                  <p className="text-neutral-700 text-sm">
-                    Clear fee structures with no hidden costs or surprise charges.
-                  </p>
+                  <p className="text-neutral-700 text-sm">{t('why4Text')}</p>
                 </div>
               </div>
             </div>
@@ -331,24 +296,24 @@ export default function ServicesPage() {
       <section className="py-20 bg-gradient-to-br from-primary to-primary-700">
         <div className="container-custom text-center">
           <h2 className="text-h1 font-bold text-white mb-6">
-            Ready to Get Started?
+            {t('ctaTitle')}
           </h2>
           <p className="text-xl text-primary-50 mb-8 max-w-2xl mx-auto">
-            Take the first step toward your immigration goals. Schedule a consultation to discuss your case.
+            {t('ctaText')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/consultation" 
+            <Link
+              href="/consultation"
               className="bg-white text-primary px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-primary-50 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Schedule Consultation
+              {t('ctaButton1')}
               <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link 
-              href="/assessment" 
+            <Link
+              href="/assessment"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold transition-all duration-200 hover:bg-white/10 focus:ring-4 focus:ring-white/20 inline-flex items-center justify-center gap-2"
             >
-              Take Free Assessment
+              {t('ctaButton2')}
             </Link>
           </div>
         </div>
