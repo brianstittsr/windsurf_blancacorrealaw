@@ -57,9 +57,9 @@ export default function Home() {
                 <Image
                   src="/images/blancacorrea.png"
                   alt="Blanca Correa, Immigration Attorney"
-                  width={450}
-                  height={440}
-                  className="object-cover object-[50%_8%]"
+                  width={500}
+                  height={420}
+                  className="object-cover object-[50%_14%]"
                   priority
                 />
               </div>
