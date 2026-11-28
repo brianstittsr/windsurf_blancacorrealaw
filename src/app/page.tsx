@@ -20,7 +20,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-neutral-50">
       {/* Hero Section - Soft, Elegant */}
-      <section className="relative py-20 md:py-28 overflow-hidden">
+      <section className="relative py-12 md:py-16 lg:min-h-[calc(100vh-7rem)] lg:flex lg:flex-col lg:justify-center overflow-hidden">
         {/* Decorative wave background */}
         <div className="absolute inset-0 overflow-hidden">
           <svg className="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 320" preserveAspectRatio="none">
@@ -59,7 +59,7 @@ export default function Home() {
                   alt="Blanca Correa, Immigration Attorney"
                   width={500}
                   height={420}
-                  className="object-cover object-[50%_14%]"
+                  className="object-cover object-[50%_14%] h-[min(420px,55vh)]"
                   priority
                 />
               </div>
