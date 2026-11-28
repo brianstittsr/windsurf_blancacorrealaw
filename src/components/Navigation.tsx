@@ -19,15 +19,15 @@ export default function Navigation() {
   return (
     <nav className="bg-white/95 backdrop-blur-sm border-b border-neutral-200 sticky top-0 z-50">
       <div className="container-custom">
-        <div className="flex items-center justify-between h-18">
+        <div className="flex items-center justify-between h-40 lg:h-52">
           {/* Logo */}
           <Link href="/" className="flex items-center group">
             <Image
               src="/images/correa-pilgram-logo.jpeg"
               alt="The Correa-Pilgram Firm, PLLC"
-              width={280}
-              height={70}
-              className="h-16 w-auto object-contain transition-transform group-hover:scale-105"
+              width={1400}
+              height={349}
+              className="h-32 lg:h-48 w-auto object-contain transition-transform group-hover:scale-105"
               priority
             />
           </Link>
