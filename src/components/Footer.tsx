@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin } from 'lucide-react';
 
 export default function Footer() {
@@ -11,15 +12,14 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-9 h-9 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-semibold text-lg">BC</span>
-              </div>
-              <div>
-                <div className="font-serif font-semibold text-white text-lg leading-tight">
-                  The Correa-Pilgram Firm, PLLC
-                </div>
-              </div>
+            <div className="mb-4">
+              <Image
+                src="/images/correa-pilgram-logo-white.png"
+                alt="The Correa-Pilgram Firm, PLLC logo"
+                width={376}
+                height={283}
+                className="h-24 w-auto"
+              />
             </div>
             <p className="text-sm mb-6 leading-relaxed">
               Trusted immigration guidance with compassion and integrity.
