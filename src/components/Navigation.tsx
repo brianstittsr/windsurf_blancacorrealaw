@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -20,18 +21,15 @@ export default function Navigation() {
       <div className="container-custom">
         <div className="flex items-center justify-between h-18">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 bg-primary rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
-              <span className="text-white font-semibold text-lg">CP</span>
-            </div>
-            <div className="hidden sm:block">
-              <div className="font-serif font-semibold text-neutral-800 text-lg leading-tight">
-                The Correa-Pilgram Firm, PLLC
-              </div>
-              <div className="text-xs text-neutral-500">
-                Immigration Attorney
-              </div>
-            </div>
+          <Link href="/" className="flex items-center group">
+            <Image
+              src="/images/correa-pilgram-logo.jpeg"
+              alt="The Correa-Pilgram Firm, PLLC"
+              width={280}
+              height={70}
+              className="h-16 w-auto object-contain transition-transform group-hover:scale-105"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation */}
