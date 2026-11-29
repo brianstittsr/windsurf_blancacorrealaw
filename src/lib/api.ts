@@ -62,10 +62,16 @@ export const consultationApi = {
     description: string;
     hearAboutUs?: string;
   }): Promise<ApiResponse> {
-    return apiRequest('/api/consultations', {
+    const res = await fetch('/api/consultation', {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new ApiError(json.error || 'Submission failed', res.status, json.errors);
+    }
+    return json;
   },
 
   /**
