@@ -5,6 +5,7 @@ import Helvetica from 'pdfkit/standard-fonts/Helvetica';
 import HelveticaBold from 'pdfkit/standard-fonts/HelveticaBold';
 import HelveticaOblique from 'pdfkit/standard-fonts/HelveticaOblique';
 import HelveticaBoldOblique from 'pdfkit/standard-fonts/HelveticaBoldOblique';
+import { LOGO_PNG_BASE64 } from '@/lib/logo-data';
 
 registerStdFonts(Helvetica, HelveticaBold, HelveticaOblique, HelveticaBoldOblique);
 
@@ -61,6 +62,14 @@ function label(map: Record<string, string>, key?: string) {
   return (key && map[key]) || key || '—';
 }
 
+const ROSE = '#9a574d';
+const ROSE_LIGHT = '#c4968f';
+const ROSE_BG = '#fdf8f8';
+const ROSE_BORDER = '#f5dcd9';
+const INK = '#262626';
+const MUTED = '#595959';
+const URGENT_RED = '#b91c1c';
+
 function buildPdf(d: ConsultationPayload): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ margin: 50, size: 'LETTER' });
@@ -69,43 +78,138 @@ function buildPdf(d: ConsultationPayload): Promise<Buffer> {
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.on('error', reject);
 
-    const submitted = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
+    const pageW = doc.page.width;
+    const left = 50;
+    const contentW = pageW - left * 2;
 
-    doc.fontSize(18).text('Consultation Request', { underline: true });
-    doc.moveDown(0.3);
-    doc.fontSize(10).fillColor('#555').text(`Submitted: ${submitted} ET`);
-    doc.moveDown(1);
-    doc.fillColor('#000');
+    // Brand accent band across the top
+    doc.rect(0, 0, pageW, 10).fill(ROSE);
 
-    const section = (title: string) => {
-      doc.moveDown(0.6).fontSize(13).text(title, { underline: true }).moveDown(0.3);
-      doc.fontSize(11);
+    // Logo, centered
+    let y = 36;
+    try {
+      const logo = Buffer.from(LOGO_PNG_BASE64, 'base64');
+      const logoW = 110;
+      const logoH = (logoW * 349) / 508;
+      doc.image(logo, (pageW - logoW) / 2, y, { width: logoW });
+      y += logoH + 8;
+    } catch {
+      y += 8;
+    }
+
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(15)
+      .fillColor(INK)
+      .text('The Correa-Pilgram Firm, PLLC', left, y, { align: 'center', width: contentW });
+    y = doc.y + 3;
+    doc
+      .font('Helvetica')
+      .fontSize(9)
+      .fillColor(MUTED)
+      .text('Immigration Law  ·  9132 Wooden Road, Raleigh, NC 27617  ·  (919) 561-3670', left, y, {
+        align: 'center',
+        width: contentW,
+      });
+    y = doc.y + 14;
+
+    // Rose divider
+    doc.moveTo(left, y).lineTo(left + contentW, y).lineWidth(1).strokeColor(ROSE_LIGHT).stroke();
+    y += 18;
+
+    // Title
+    doc.font('Helvetica-Bold').fontSize(19).fillColor(INK).text('New Consultation Request', left, y);
+    y = doc.y + 12;
+
+    // Highlight box: request type + submission date/time
+    const submitted = new Date().toLocaleString('en-US', {
+      timeZone: 'America/New_York',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZoneName: 'short',
+    });
+    const boxH = 62;
+    doc.roundedRect(left, y, contentW, boxH, 8).fillAndStroke(ROSE_BG, ROSE_BORDER);
+    const colW = (contentW - 32) / 2;
+    doc.font('Helvetica').fontSize(8).fillColor(MUTED).text('REQUEST TYPE', left + 16, y + 12);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(12)
+      .fillColor(ROSE)
+      .text(label(CONSULTATION_TYPES, d.consultationType), left + 16, y + 25, { width: colW });
+    doc.font('Helvetica').fontSize(8).fillColor(MUTED).text('SUBMITTED', left + 16 + colW + 16, y + 12);
+    doc
+      .font('Helvetica-Bold')
+      .fontSize(12)
+      .fillColor(INK)
+      .text(submitted, left + 16 + colW + 16, y + 25, { width: colW });
+    y += boxH + 22;
+
+    const sectionTitle = (title: string) => {
+      doc.font('Helvetica-Bold').fontSize(11).fillColor(ROSE).text(title.toUpperCase(), left, y);
+      y = doc.y + 4;
+      doc.moveTo(left, y).lineTo(left + contentW, y).lineWidth(0.75).strokeColor(ROSE_BORDER).stroke();
+      y += 10;
     };
-    const field = (name: string, value?: string) => {
-      doc.font('Helvetica-Bold').text(`${name}: `, { continued: true })
-         .font('Helvetica').text(value || '—');
+
+    const field = (name: string, value: string, valueColor = INK, bold = false) => {
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(10)
+        .fillColor('#444444')
+        .text(`${name}:  `, left + 10, y, { continued: true })
+        .font(bold ? 'Helvetica-Bold' : 'Helvetica')
+        .fillColor(valueColor)
+        .text(value);
+      y = doc.y + 5;
     };
 
-    section('Personal Information');
+    // Client Contact Information
+    sectionTitle('Client Contact Information');
     field('Name', `${d.firstName} ${d.lastName}`);
     field('Email', d.email);
     field('Phone', d.phone);
     field('Preferred Language', d.language === 'es' ? 'Spanish' : 'English');
+    field('Referred By', label(HEAR_ABOUT, d.hearAboutUs));
+    y += 8;
 
-    section('Consultation Details');
-    field('Type', label(CONSULTATION_TYPES, d.consultationType));
-    field('Preferred', `${d.preferredDate} at ${d.preferredTime}`);
-    if (d.alternateDate || d.alternateTime) {
-      field('Alternate', `${d.alternateDate || '—'} at ${d.alternateTime || '—'}`);
-    }
-
-    section('Case Information');
+    // Client Matter Details
+    sectionTitle('Client Matter Details');
     field('Case Type', label(CASE_TYPES, d.caseType));
-    field('Urgency', label(URGENCY, d.urgency));
-    field('How They Heard About Us', label(HEAR_ABOUT, d.hearAboutUs));
-    doc.moveDown(0.3);
-    doc.font('Helvetica-Bold').text('Description:');
-    doc.font('Helvetica').text(d.description || '—', { width: 500 });
+    const urgent = d.urgency === 'urgent' || d.urgency === 'emergency';
+    field('Urgency', label(URGENCY, d.urgency), urgent ? URGENT_RED : INK, urgent);
+    field('Consultation Type', label(CONSULTATION_TYPES, d.consultationType));
+    field('Preferred', `${d.preferredDate} at ${d.preferredTime}`);
+    field('Alternate', `${d.alternateDate || '—'} at ${d.alternateTime || '—'}`);
+    y += 6;
+
+    // Case description block
+    doc.font('Helvetica-Bold').fontSize(10).fillColor('#444444').text('Case Description:', left + 10, y);
+    y = doc.y + 5;
+    const desc = d.description || '—';
+    const descH = doc.font('Helvetica').fontSize(10).heightOfString(desc, { width: contentW - 36 });
+    doc.roundedRect(left + 10, y, contentW - 20, descH + 18, 6).fillAndStroke('#fafafa', '#e8e8e8');
+    doc.font('Helvetica').fontSize(10).fillColor(INK).text(desc, left + 20, y + 9, { width: contentW - 40 });
+    y += descH + 18;
+
+    // Footer
+    doc
+      .font('Helvetica')
+      .fontSize(8)
+      .fillColor(MUTED)
+      .text('The Correa-Pilgram Firm, PLLC  ·  (919) 561-3670  ·  info@blancacorrealaw.com  ·  blancacorrealaw.com', left, 742, {
+        align: 'center',
+        width: contentW,
+      });
+    doc
+      .fontSize(7)
+      .text('This request was submitted through the firm website. Submission does not create an attorney-client relationship.', {
+        align: 'center',
+        width: contentW,
+      });
 
     doc.end();
   });
