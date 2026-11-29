@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import PDFDocument from 'pdfkit';
+import PDFDocument, { registerStdFonts } from 'pdfkit';
+import Helvetica from 'pdfkit/standard-fonts/Helvetica';
+import HelveticaBold from 'pdfkit/standard-fonts/HelveticaBold';
+import HelveticaOblique from 'pdfkit/standard-fonts/HelveticaOblique';
+import HelveticaBoldOblique from 'pdfkit/standard-fonts/HelveticaBoldOblique';
+
+registerStdFonts(Helvetica, HelveticaBold, HelveticaOblique, HelveticaBoldOblique);
 
 export const runtime = 'nodejs';
 
