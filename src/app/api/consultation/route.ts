@@ -101,7 +101,7 @@ function buildPdf(d: ConsultationPayload): Promise<Buffer> {
       .font('Helvetica-Bold')
       .fontSize(15)
       .fillColor(INK)
-      .text('The Correa-Pilgram Firm, PLLC', left, y, { align: 'center', width: contentW });
+      .text('The Correa-Pilgrim Firm, PLLC', left, y, { align: 'center', width: contentW });
     y = doc.y + 3;
     doc
       .font('Helvetica')
@@ -200,7 +200,7 @@ function buildPdf(d: ConsultationPayload): Promise<Buffer> {
       .font('Helvetica')
       .fontSize(8)
       .fillColor(MUTED)
-      .text('The Correa-Pilgram Firm, PLLC  ·  (919) 561-3670  ·  info@blancacorrealaw.com  ·  blancacorrealaw.com', left, 742, {
+      .text('The Correa-Pilgrim Firm, PLLC  ·  (919) 561-3670  ·  info@blancacorrealaw.com  ·  blancacorrealaw.com', left, 742, {
         align: 'center',
         width: contentW,
       });

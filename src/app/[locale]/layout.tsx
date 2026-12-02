@@ -37,7 +37,7 @@ export async function generateMetadata({
     title: t('title'),
     description: t('description'),
     keywords: t('keywords').split(','),
-    authors: [{ name: 'The Correa-Pilgram Firm, PLLC' }],
+    authors: [{ name: 'The Correa-Pilgrim Firm, PLLC' }],
     openGraph: {
       title: t('title'),
       description: t('ogDescription'),

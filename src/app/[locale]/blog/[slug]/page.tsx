@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!post) return { title: t('notFoundTitle') };
   const meta = post[locale === 'es' ? 'es' : 'en'];
   return {
-    title: `${meta.title} - The Correa-Pilgram Firm, PLLC`,
+    title: `${meta.title} - The Correa-Pilgrim Firm, PLLC`,
     description: meta.excerpt,
   };
 }

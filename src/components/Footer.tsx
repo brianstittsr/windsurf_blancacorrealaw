@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <div className="mb-4">
               <Image
-                src="/images/correa-pilgram-logo-white.png"
+                src="/images/correa-pilgrim-logo-white.png"
                 alt={t('logoAlt')}
                 width={376}
                 height={283}
@@ -132,7 +132,7 @@ export default function Footer() {
               <li className="flex gap-3">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div className="text-sm">
-                  The Correa-Pilgram Firm, PLLC<br />
+                  The Correa-Pilgrim Firm, PLLC<br />
                   9132 Wooden Road<br />
                   Raleigh, NC 27617
                 </div>
@@ -167,7 +167,7 @@ export default function Footer() {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
             <p>
-              © {currentYear} The Correa-Pilgram Firm, PLLC. {t('rights')}
+              © {currentYear} The Correa-Pilgrim Firm, PLLC. {t('rights')}
             </p>
             <div className="flex gap-6">
               <Link href="/privacy" className="hover:text-white transition-colors">

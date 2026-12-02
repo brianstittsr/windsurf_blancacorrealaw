@@ -7,7 +7,7 @@ import os
 
 EN = {
   "metadata": {
-    "title": "The Correa-Pilgram Firm, PLLC - Immigration Attorney in North Carolina",
+    "title": "The Correa-Pilgrim Firm, PLLC - Immigration Attorney in North Carolina",
     "description": "Your Bridge to Immigration Success in North Carolina. Bilingual immigration law services with personalized guidance through family-based immigration, employment visas, citizenship, and more.",
     "keywords": "immigration attorney,North Carolina,Raleigh,Durham,Chapel Hill,bilingual,Spanish,family immigration,citizenship",
     "ogDescription": "Your Bridge to Immigration Success in North Carolina"
@@ -21,10 +21,10 @@ EN = {
     "scheduleConsultation": "Schedule Consultation",
     "language": "Language",
     "toggleMenu": "Toggle menu",
-    "logoAlt": "The Correa-Pilgram Firm, PLLC"
+    "logoAlt": "The Correa-Pilgrim Firm, PLLC"
   },
   "footer": {
-    "logoAlt": "The Correa-Pilgram Firm, PLLC logo",
+    "logoAlt": "The Correa-Pilgrim Firm, PLLC logo",
     "tagline": "Trusted immigration guidance with compassion and integrity.",
     "seHablaEspanol": "Se Habla Español — Spanish-language legal services available.",
     "quickLinks": "Quick Links",
@@ -89,9 +89,9 @@ EN = {
     "trustDisclaimer": "Disclaimer"
   },
   "about": {
-    "metaTitle": "About Us - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "About Us - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Learn about Blanca Correa and our commitment to providing compassionate, expert immigration legal services in North Carolina.",
-    "heroTitle": "About The Correa-Pilgram Firm, PLLC",
+    "heroTitle": "About The Correa-Pilgrim Firm, PLLC",
     "heroText": "We believe that every immigration journey deserves personalized attention, cultural understanding, and unwavering advocacy. Our mission is to be your bridge to immigration success in North Carolina.",
     "heroImageAlt": "American Courthouse - Symbol of Justice",
     "bioTitle": "Meet Blanca Correa",
@@ -133,7 +133,7 @@ EN = {
     "ctaButton": "Schedule Consultation"
   },
   "servicesPage": {
-    "metaTitle": "Immigration Services - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Immigration Services - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Comprehensive immigration legal services including family-based immigration, employment visas, citizenship, asylum, and more in North Carolina.",
     "heroTitle": "Immigration Legal Services",
     "heroText": "Comprehensive immigration law services tailored to your unique situation. From family reunification to citizenship, we guide you through every step of your immigration journey.",
@@ -194,7 +194,7 @@ EN = {
     "proc3Text": "We meticulously prepare and file your applications with supporting documentation.",
     "proc4Title": "Ongoing Support",
     "proc4Text": "We guide you through interviews, respond to requests, and keep you updated.",
-    "whyTitle": "Why Choose The Correa-Pilgram Firm, PLLC",
+    "whyTitle": "Why Choose The Correa-Pilgrim Firm, PLLC",
     "why1Title": "Bilingual Excellence",
     "why1Text": "Truly bilingual service with culturally adapted communication in English and Spanish.",
     "why2Title": "Local Expertise",
@@ -209,7 +209,7 @@ EN = {
     "ctaButton2": "Take Free Assessment"
   },
   "resources": {
-    "metaTitle": "Immigration Resources - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Immigration Resources - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Helpful immigration resources, guides, and information. Learn about the immigration process, forms, and frequently asked questions.",
     "heroBadge": "Resources",
     "heroTitle": "Immigration Resources & Guides",
@@ -263,7 +263,7 @@ EN = {
     "disclaimerText": "The information provided on this page is for general informational purposes only and does not constitute legal advice. Immigration law is complex and changes frequently. For advice specific to your situation, please schedule a consultation with our office."
   },
   "pathways": {
-    "metaTitle": "Immigration Pathways - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Immigration Pathways - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Explore your immigration options. Family-based immigration, employment visas, citizenship, and humanitarian relief services in North Carolina.",
     "heroBadge": "Immigration Pathways",
     "heroTitle": "Find Your Path to the United States",
@@ -318,7 +318,7 @@ EN = {
     "trustCompassion": "Compassionate Guidance"
   },
   "pathwayFamily": {
-    "metaTitle": "Family-Based Immigration - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Family-Based Immigration - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Reunite with your loved ones through family-based immigration. Expert guidance on spouse visas, parent petitions, and family green cards in North Carolina.",
     "heroBadge": "Family-Based Immigration",
     "heroTitle": "Reunite With Your Loved Ones",
@@ -407,7 +407,7 @@ EN = {
     "ctaButton2": "Contact Us"
   },
   "pathwayEmployment": {
-    "metaTitle": "Employment-Based Immigration - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Employment-Based Immigration - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Navigate work visas and employment-based green cards. Expert guidance on H-1B, L-1, TN visas, and employment immigration in North Carolina.",
     "heroBadge": "Employment-Based Immigration",
     "heroTitle": "Build Your Career in the United States",
@@ -526,7 +526,7 @@ EN = {
     "ctaButton2": "Contact Us"
   },
   "pathwayCitizenship": {
-    "metaTitle": "Citizenship & Naturalization - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Citizenship & Naturalization - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Achieve your dream of U.S. citizenship. Expert guidance on naturalization, citizenship tests, and the path to becoming an American citizen in North Carolina.",
     "heroBadge": "Citizenship & Naturalization",
     "heroTitle": "Become a U.S. Citizen",
@@ -753,7 +753,7 @@ EN = {
     "continue": "Continue",
     "submit": "Submit Request",
     "confirmTitle": "Consultation Request Received!",
-    "confirmText": "Thank you for requesting a consultation with The Correa-Pilgram Firm, PLLC. We've received your information and will contact you within 24 hours to confirm your appointment.",
+    "confirmText": "Thank you for requesting a consultation with The Correa-Pilgrim Firm, PLLC. We've received your information and will contact you within 24 hours to confirm your appointment.",
     "nextTitle": "What happens next?",
     "next1": "We'll review your consultation request",
     "next2": "A team member will contact you to confirm your appointment",
@@ -865,12 +865,12 @@ EN = {
     "disclaimerText": "This assessment tool provides general information only and does not constitute legal advice. Immigration law is complex and individual circumstances vary. Please consult with an immigration attorney for advice specific to your situation."
   },
   "blog": {
-    "metaTitle": "Immigration Law Blog - The Correa-Pilgram Firm, PLLC",
-    "metaDescription": "Stay informed with the latest immigration news, guides, and legal updates from The Correa-Pilgram Firm, PLLC.",
+    "metaTitle": "Immigration Law Blog - The Correa-Pilgrim Firm, PLLC",
+    "metaDescription": "Stay informed with the latest immigration news, guides, and legal updates from The Correa-Pilgrim Firm, PLLC.",
     "notFoundTitle": "Article Not Found",
     "heroKicker": "Immigration Law Blog",
     "heroTitle": "Insights & Legal Updates",
-    "heroText": "Stay informed with the latest immigration news, legal guides, and updates from The Correa-Pilgram Firm, PLLC. Knowledge is your first step toward success.",
+    "heroText": "Stay informed with the latest immigration news, legal guides, and updates from The Correa-Pilgrim Firm, PLLC. Knowledge is your first step toward success.",
     "featured": "Featured Article",
     "recent": "Recent Articles",
     "ctaTitle": "Stay Informed on Immigration Law",
@@ -880,7 +880,7 @@ EN = {
     "backToBlog": "Back to Blog",
     "shareLabel": "Share this article:",
     "ctaArticleTitle": "Need Legal Assistance?",
-    "ctaArticleText": "If you have questions about your immigration case, The Correa-Pilgram Firm, PLLC is here to help. Schedule a consultation to discuss your options.",
+    "ctaArticleText": "If you have questions about your immigration case, The Correa-Pilgrim Firm, PLLC is here to help. Schedule a consultation to discuss your options.",
     "ctaArticleButton": "Schedule a Consultation",
     "enOnlyNotice": "This article is currently available in English. A Spanish translation is coming soon."
   }
@@ -888,7 +888,7 @@ EN = {
 
 ES = {
   "metadata": {
-    "title": "The Correa-Pilgram Firm, PLLC - Abogada de Inmigración en Carolina del Norte",
+    "title": "The Correa-Pilgrim Firm, PLLC - Abogada de Inmigración en Carolina del Norte",
     "description": "Su puente al éxito migratorio en Carolina del Norte. Servicios legales de inmigración bilingües con orientación personalizada en inmigración familiar, visas de trabajo, ciudadanía y más.",
     "keywords": "abogada de inmigración,Carolina del Norte,Raleigh,Durham,Chapel Hill,bilingüe,español,inmigración familiar,ciudadanía",
     "ogDescription": "Su puente al éxito migratorio en Carolina del Norte"
@@ -902,10 +902,10 @@ ES = {
     "scheduleConsultation": "Agendar Consulta",
     "language": "Idioma",
     "toggleMenu": "Abrir menú",
-    "logoAlt": "The Correa-Pilgram Firm, PLLC"
+    "logoAlt": "The Correa-Pilgrim Firm, PLLC"
   },
   "footer": {
-    "logoAlt": "Logotipo de The Correa-Pilgram Firm, PLLC",
+    "logoAlt": "Logotipo de The Correa-Pilgrim Firm, PLLC",
     "tagline": "Orientación migratoria confiable con compasión e integridad.",
     "seHablaEspanol": "Se Habla Español — servicios legales disponibles en español.",
     "quickLinks": "Enlaces Rápidos",
@@ -970,9 +970,9 @@ ES = {
     "trustDisclaimer": "Aviso Legal"
   },
   "about": {
-    "metaTitle": "Nosotros - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Nosotros - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Conozca a Blanca Correa y nuestro compromiso de brindar servicios legales de inmigración expertos y compasivos en Carolina del Norte.",
-    "heroTitle": "Sobre The Correa-Pilgram Firm, PLLC",
+    "heroTitle": "Sobre The Correa-Pilgrim Firm, PLLC",
     "heroText": "Creemos que cada viaje migratorio merece atención personalizada, comprensión cultural y defensa inquebrantable. Nuestra misión es ser su puente al éxito migratorio en Carolina del Norte.",
     "heroImageAlt": "Palacio de Justicia Estadounidense - Símbolo de Justicia",
     "bioTitle": "Conozca a Blanca Correa",
@@ -1014,7 +1014,7 @@ ES = {
     "ctaButton": "Agendar Consulta"
   },
   "servicesPage": {
-    "metaTitle": "Servicios de Inmigración - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Servicios de Inmigración - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Servicios legales de inmigración integrales, incluyendo inmigración familiar, visas de empleo, ciudadanía, asilo y más en Carolina del Norte.",
     "heroTitle": "Servicios Legales de Inmigración",
     "heroText": "Servicios de ley de inmigración integrales adaptados a su situación única. Desde la reunificación familiar hasta la ciudadanía, le guiamos en cada paso de su viaje migratorio.",
@@ -1075,7 +1075,7 @@ ES = {
     "proc3Text": "Preparamos y presentamos meticulosamente sus solicitudes con documentación de respaldo.",
     "proc4Title": "Apoyo Continuo",
     "proc4Text": "Le guiamos en las entrevistas, respondemos a las solicitudes y le mantenemos informado.",
-    "whyTitle": "Por Qué Elegir The Correa-Pilgram Firm, PLLC",
+    "whyTitle": "Por Qué Elegir The Correa-Pilgrim Firm, PLLC",
     "why1Title": "Excelencia Bilingüe",
     "why1Text": "Servicio verdaderamente bilingüe con comunicación culturalmente adaptada en inglés y español.",
     "why2Title": "Experiencia Local",
@@ -1090,7 +1090,7 @@ ES = {
     "ctaButton2": "Evaluación Gratuita"
   },
   "resources": {
-    "metaTitle": "Recursos de Inmigración - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Recursos de Inmigración - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Recursos, guías e información útil sobre inmigración. Aprenda sobre el proceso migratorio, formularios y preguntas frecuentes.",
     "heroBadge": "Recursos",
     "heroTitle": "Recursos y Guías de Inmigración",
@@ -1144,7 +1144,7 @@ ES = {
     "disclaimerText": "La información proporcionada en esta página es solo para fines informativos generales y no constituye asesoría legal. La ley de inmigración es compleja y cambia con frecuencia. Para asesoría específica a su situación, agende una consulta con nuestra oficina."
   },
   "pathways": {
-    "metaTitle": "Caminos de Inmigración - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Caminos de Inmigración - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Explore sus opciones de inmigración. Inmigración familiar, visas de empleo, ciudadanía y servicios de ayuda humanitaria en Carolina del Norte.",
     "heroBadge": "Caminos de Inmigración",
     "heroTitle": "Encuentre Su Camino a los Estados Unidos",
@@ -1199,7 +1199,7 @@ ES = {
     "trustCompassion": "Orientación Compasiva"
   },
   "pathwayFamily": {
-    "metaTitle": "Inmigración Familiar - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Inmigración Familiar - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Reúnase con sus seres queridos a través de la inmigración familiar. Orientación experta en visas de cónyuge, peticiones de padres y tarjetas verdes familiares en Carolina del Norte.",
     "heroBadge": "Inmigración Basada en Familia",
     "heroTitle": "Reúnase con Sus Seres Queridos",
@@ -1288,7 +1288,7 @@ ES = {
     "ctaButton2": "Contáctenos"
   },
   "pathwayEmployment": {
-    "metaTitle": "Inmigración por Empleo - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Inmigración por Empleo - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Navegue las visas de trabajo y tarjetas verdes basadas en empleo. Orientación experta en visas H-1B, L-1, TN e inmigración laboral en Carolina del Norte.",
     "heroBadge": "Inmigración Basada en Empleo",
     "heroTitle": "Construya Su Carrera en los Estados Unidos",
@@ -1407,7 +1407,7 @@ ES = {
     "ctaButton2": "Contáctenos"
   },
   "pathwayCitizenship": {
-    "metaTitle": "Ciudadanía y Naturalización - The Correa-Pilgram Firm, PLLC",
+    "metaTitle": "Ciudadanía y Naturalización - The Correa-Pilgrim Firm, PLLC",
     "metaDescription": "Logre su sueño de la ciudadanía estadounidense. Orientación experta en naturalización, exámenes de ciudadanía y el camino para convertirse en ciudadano americano en Carolina del Norte.",
     "heroBadge": "Ciudadanía y Naturalización",
     "heroTitle": "Conviértase en Ciudadano Estadounidense",
@@ -1634,7 +1634,7 @@ ES = {
     "continue": "Continuar",
     "submit": "Enviar Solicitud",
     "confirmTitle": "¡Solicitud de Consulta Recibida!",
-    "confirmText": "Gracias por solicitar una consulta con The Correa-Pilgram Firm, PLLC. Hemos recibido su información y le contactaremos dentro de 24 horas para confirmar su cita.",
+    "confirmText": "Gracias por solicitar una consulta con The Correa-Pilgrim Firm, PLLC. Hemos recibido su información y le contactaremos dentro de 24 horas para confirmar su cita.",
     "nextTitle": "¿Qué sigue?",
     "next1": "Revisaremos su solicitud de consulta",
     "next2": "Un miembro del equipo le contactará para confirmar su cita",
@@ -1746,12 +1746,12 @@ ES = {
     "disclaimerText": "Esta herramienta de evaluación ofrece información general únicamente y no constituye asesoría legal. La ley de inmigración es compleja y las circunstancias individuales varían. Consulte con un abogado de inmigración para asesoría específica sobre su situación."
   },
   "blog": {
-    "metaTitle": "Blog de Derecho de Inmigración - The Correa-Pilgram Firm, PLLC",
-    "metaDescription": "Manténgase informado con las últimas noticias de inmigración, guías y actualizaciones legales de The Correa-Pilgram Firm, PLLC.",
+    "metaTitle": "Blog de Derecho de Inmigración - The Correa-Pilgrim Firm, PLLC",
+    "metaDescription": "Manténgase informado con las últimas noticias de inmigración, guías y actualizaciones legales de The Correa-Pilgrim Firm, PLLC.",
     "notFoundTitle": "Artículo No Encontrado",
     "heroKicker": "Blog de Derecho de Inmigración",
     "heroTitle": "Perspectivas y Actualizaciones Legales",
-    "heroText": "Manténgase informado con las últimas noticias de inmigración, guías legales y actualizaciones de The Correa-Pilgram Firm, PLLC. El conocimiento es su primer paso hacia el éxito.",
+    "heroText": "Manténgase informado con las últimas noticias de inmigración, guías legales y actualizaciones de The Correa-Pilgrim Firm, PLLC. El conocimiento es su primer paso hacia el éxito.",
     "featured": "Artículo Destacado",
     "recent": "Artículos Recientes",
     "ctaTitle": "Manténgase Informado sobre la Ley de Inmigración",
@@ -1761,7 +1761,7 @@ ES = {
     "backToBlog": "Volver al Blog",
     "shareLabel": "Comparta este artículo:",
     "ctaArticleTitle": "¿Necesita Asistencia Legal?",
-    "ctaArticleText": "Si tiene preguntas sobre su caso de inmigración, The Correa-Pilgram Firm, PLLC está aquí para ayudarle. Agende una consulta para hablar sobre sus opciones.",
+    "ctaArticleText": "Si tiene preguntas sobre su caso de inmigración, The Correa-Pilgrim Firm, PLLC está aquí para ayudarle. Agende una consulta para hablar sobre sus opciones.",
     "ctaArticleButton": "Agende una Consulta",
     "enOnlyNotice": "Este artículo está disponible actualmente en inglés. Una traducción al español estará disponible próximamente."
   }
